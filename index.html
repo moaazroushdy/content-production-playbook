@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>من الفكرة للنشر — كل اللي اتعلمناه في صناعة المحتوى، في صفحة واحدة</title>
+<meta name="description" content="دليل واحد: إزاي المنصة بتوزّع الفيديو، إزاي الشكل اللي بيكسب اتفكك من عشرة أفلام متفككة فريم بفريم، أرقام الأقسام، والبوابات اللي بتوقف الشغل قبل النشر." />
+<meta name="theme-color" content="#06070c" />
+<style>
+:root{
+  --bg:#06070c;
+  --bg-2:#0a0c14;
+  --card:rgba(255,255,255,.038);
+  --card-2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --text:#eef1f8;
+  --muted:#98a1b6;
+  --dim:#6b7488;
+  --gold:#f5b942;
+  --gold-soft:rgba(245,185,66,.14);
+  --cyan:#3ad6e8;
+  --cyan-soft:rgba(58,214,232,.13);
+  --red:#ff3b5c;
+  --red-soft:rgba(255,59,92,.14);
+  --green:#3ddc97;
+  --green-soft:rgba(61,220,151,.13);
+  --violet:#a78bfa;
+  --violet-soft:rgba(167,139,250,.14);
+  --r:22px;
+  --r-sm:14px;
+  --shadow:0 24px 70px rgba(0,0,0,.5);
+  --font:'PlexAr',-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Sans Arabic','Noto Kufi Arabic',Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.9;
+  font-size:16.5px;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:rgba(245,185,66,.28);color:#fff}
+
+/* ---------- ambient ---------- */
+.bg-fx{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:
+  radial-gradient(1200px 800px at 80% -10%,#0d1220 0%,transparent 60%),
+  radial-gradient(900px 700px at 10% 110%,#0b1018 0%,transparent 60%),
+  var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.16;animation:drift 26s ease-in-out infinite alternate}
+.orb-1{width:46vmax;height:46vmax;background:var(--gold);top:-16vmax;left:-10vmax}
+.orb-2{width:38vmax;height:38vmax;background:var(--cyan);bottom:-14vmax;right:-8vmax;animation-delay:-9s;opacity:.12}
+.orb-3{width:26vmax;height:26vmax;background:var(--violet);top:44%;left:42%;animation-delay:-16s;opacity:.1}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(4vmax,-3vmax,0) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%)}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:80;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(6,7,12,.78);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.98rem;white-space:nowrap}
+.brand-dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(140deg,var(--gold),#e0761f);display:grid;place-items:center;box-shadow:0 0 22px rgba(245,185,66,.4);flex:0 0 auto}
+.brand-dot::after{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #0a0a0a;margin-left:2px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);font-size:.83rem;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:.2s}
+.nav a:hover,.nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.progress{height:2px;background:linear-gradient(90deg,var(--gold),var(--cyan));width:0;transition:width .1s linear}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+section{padding:74px 0;position:relative}
+section+section{border-top:1px solid rgba(255,255,255,.055)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--gold);opacity:.7}
+h2{font-size:clamp(1.55rem,3.6vw,2.5rem);line-height:1.35;font-weight:700;letter-spacing:0;margin-bottom:14px}
+h3{font-size:clamp(1.08rem,2vw,1.3rem);line-height:1.5;font-weight:700;margin-bottom:8px}
+h4{font-size:1rem;font-weight:700;margin-bottom:6px}
+.lead{color:var(--muted);font-size:clamp(1rem,1.5vw,1.1rem);max-width:62ch;line-height:1.95}
+.gold{color:var(--gold)}.cyan{color:var(--cyan)}.red{color:var(--red)}.green{color:var(--green)}.violet{color:var(--violet)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem;line-height:1.8}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:-.01em}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden}
+.card.flat{background:rgba(255,255,255,.026)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 58px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--gold);
+  background:var(--gold-soft);border:1px solid rgba(245,185,66,.25);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(2rem,6.4vw,4.1rem);line-height:1.22;font-weight:700;letter-spacing:-.01em;margin-bottom:18px;max-width:20ch}
+.hero h1 .hl{background:linear-gradient(100deg,var(--gold) 10%,#ffd98a 45%,var(--cyan) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:56ch;font-size:clamp(1.02rem,1.7vw,1.18rem)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;font-weight:700;font-family:var(--mono);direction:ltr;text-align:right}
+.stat span{font-size:.79rem;color:var(--muted);font-weight:600}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.9rem;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.05);transition:.22s}
+.btn:hover{background:rgba(255,255,255,.11);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--gold),#e58f28);color:#120c02;border-color:transparent;box-shadow:0 10px 30px rgba(245,185,66,.22)}
+.btn.primary:hover{box-shadow:0 14px 38px rgba(245,185,66,.34)}
+.btn.sm{padding:7px 14px;font-size:.8rem}
+.btn[aria-pressed="true"]{background:rgba(245,185,66,.16);border-color:rgba(245,185,66,.5);color:#ffd98a}
+
+/* ---------- demo panel ---------- */
+.demo{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(12,14,22,.9),rgba(8,9,15,.9));padding:18px;position:relative}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.demo-title{font-size:.84rem;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
+.live{font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--green);background:var(--green-soft);border:1px solid rgba(61,220,151,.3);padding:2px 7px;border-radius:999px}
+.live::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin-right:5px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:14px}
+.readout div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.readout b{display:block;font-family:var(--mono);font-size:1.05rem;direction:ltr;text-align:right}
+.readout span{font-size:.72rem;color:var(--muted);font-weight:600}
+.note{font-size:.82rem;color:var(--dim);line-height:1.85;margin-top:12px;border-right:2px solid rgba(255,255,255,.12);padding-right:12px}
+.note strong{color:var(--muted)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th,.tbl td{padding:10px 12px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07)}
+.tbl th{font-size:.75rem;color:var(--muted);font-weight:700;text-transform:none;position:sticky;top:0;background:#0b0d15;z-index:2}
+.tbl td.n,.tbl th.n{font-family:var(--mono);direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.tbl tbody tr{cursor:pointer;transition:.15s}
+.tbl tbody tr:hover{background:rgba(255,255,255,.045)}
+.tbl tbody tr.sel{background:rgba(245,185,66,.1)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-sm);max-height:520px;overflow-y:auto}
+
+/* chips */
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-size:.78rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.18s;white-space:nowrap}
+.chip:hover{color:#fff;border-color:var(--line-2)}
+.chip[aria-pressed="true"]{background:var(--gold-soft);border-color:rgba(245,185,66,.45);color:#ffd98a}
+
+/* rule list */
+.rules{display:grid;gap:8px}
+.rule{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.022);align-items:start}
+.rule .id{font-family:var(--mono);font-size:.74rem;color:var(--gold);background:var(--gold-soft);border-radius:7px;padding:3px 6px;text-align:center;direction:ltr}
+.rule p{font-size:.9rem;line-height:1.8}
+.rule .dep{font-size:.7rem;color:var(--dim);font-weight:700;display:block;margin-top:3px}
+.rule.hide{display:none}
+
+/* pipeline */
+.pipe{display:grid;gap:6px;position:relative}
+.pipe-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:11px 14px;border-radius:12px;
+  border:1px solid transparent;transition:.18s;text-align:right;width:100%}
+.pipe-row:hover{background:rgba(255,255,255,.04);border-color:var(--line)}
+.pipe-row.on{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.4)}
+.pipe-row .n{font-family:var(--mono);font-size:.78rem;color:var(--dim);direction:ltr;text-align:center}
+.pipe-row .t{font-weight:700;font-size:.94rem}
+.pipe-row .t small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;margin-top:2px}
+.gate-tag{font-family:var(--mono);font-size:.7rem;padding:3px 8px;border-radius:7px;background:rgba(255,59,92,.13);color:#ff8fa3;border:1px solid rgba(255,59,92,.25);direction:ltr;white-space:nowrap}
+.gate-tag.none{background:rgba(255,255,255,.05);color:var(--dim);border-color:var(--line)}
+
+/* verdicts */
+.verdict{border-radius:var(--r-sm);padding:14px 16px;border:1px solid var(--line);font-size:.9rem;line-height:1.85}
+.verdict.pass{border-color:rgba(61,220,151,.35);background:var(--green-soft)}
+.verdict.fail{border-color:rgba(255,59,92,.35);background:var(--red-soft)}
+.verdict.warn{border-color:rgba(245,185,66,.35);background:var(--gold-soft)}
+
+/* reveal */
+.reveal{opacity:1}
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .orb{animation:none}
+  html{scroll-behavior:auto}
+  *{animation-duration:.001s!important;animation-iteration-count:1!important}
+}
+
+/* footer */
+footer{padding:52px 0 64px;border-top:1px solid var(--line);color:var(--dim);font-size:.84rem}
+footer a{color:var(--muted);border-bottom:1px solid rgba(255,255,255,.18)}
+.srcs{display:grid;gap:6px;margin-top:14px;font-size:.82rem;line-height:1.9}
+</style>
+<style>
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:'PlexAr';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+</style>
+<style>
+/* ============ widget: phone ============ */
+.phone{width:210px;height:370px;border-radius:26px;background:#0b0c12;border:1px solid var(--line-2);
+  box-shadow:0 22px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04);position:relative;overflow:hidden;flex:0 0 auto}
+.phone-notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:64px;height:5px;border-radius:99px;background:rgba(255,255,255,.18);z-index:5}
+.phone-screen{position:absolute;inset:14px 6px 6px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1a2233,#080a10 70%);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px}
+.ph-line{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:#9fb3d1}
+.ph-hero{font-size:2.4rem;margin-top:26px;filter:drop-shadow(0 6px 14px rgba(58,214,232,.35))}
+.ph-cap{position:absolute;top:56%;width:86%;text-align:center;font-size:.78rem;font-weight:700;line-height:1.6;
+  color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9);transition:.3s}
+.ph-ui{position:absolute;right:6px;bottom:64px;display:flex;flex-direction:column;gap:12px;font-size:.8rem;opacity:.75}
+.safe-zone{position:absolute;inset:0;display:none;pointer-events:none}
+.safe-zone::before{content:"";position:absolute;right:0;top:0;bottom:0;width:15%;background:rgba(255,59,92,.22);border-left:1px dashed rgba(255,59,92,.7)}
+.safe-zone::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;background:rgba(255,59,92,.22);border-top:1px dashed rgba(255,59,92,.7)}
+.safe-zone span{position:absolute;bottom:6px;left:8px;font-family:var(--mono);font-size:.5rem;color:#ff9fb0;z-index:3}
+.safe-zone.on{display:block}
+.phone-timer{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}
+.phone-timer i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .06s linear}
+
+/* ============ widget: packaging ============ */
+.pkg{display:flex;gap:14px;align-items:flex-start;position:relative;min-height:190px}
+.pkg-frame{flex:1;aspect-ratio:9/16;max-height:220px;border-radius:14px;border:1px solid var(--line-2);
+  background:linear-gradient(165deg,#1b2436,#0a0d14);position:relative;overflow:hidden;transition:.35s}
+.pkg-frame.dim{opacity:.32;transform:scale(.95)}
+.pkg-tag{position:absolute;top:8px;left:8px;font-family:var(--mono);font-size:.52rem;letter-spacing:.08em;color:#93a5bf;z-index:3}
+.pkg-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:26%}
+.pkg-hl{font-family:var(--mono);font-size:.55rem;letter-spacing:.16em;color:#9fb3d1}
+.pkg-fig{position:relative;width:22px;height:52px;margin-top:16px}
+.pkg-fig::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.5)}
+.pkg-fig::after{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:3px;height:36px;background:#fff;border-radius:2px}
+.pkg-cap{position:absolute;bottom:14%;font-size:.62rem;font-weight:700;color:#fff;text-shadow:0 2px 8px #000}
+.pkg-scene-b{justify-content:center;padding-top:0;background:radial-gradient(70% 50% at 50% 45%,rgba(245,185,66,.16),transparent 70%)}
+.pkg-big{font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1}
+.pkg-sub{font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;color:#c9a45e;margin-top:6px}
+.pkg-crop{position:absolute;top:18%;bottom:18%;left:17%;right:17%;border:1px dashed rgba(245,185,66,.9);border-radius:8px;opacity:0;transition:.3s;z-index:2}
+
+/* ============ widget: heatmap ============ */
+.heat{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:6px;direction:ltr}
+.heat i{flex:1;background:rgba(255,255,255,.12);border-radius:3px 3px 0 0;height:var(--h);transition:.3s}
+.heat i.peak{background:rgba(245,185,66,.75)}
+.heat i.post{background:var(--cyan);box-shadow:0 0 14px rgba(58,214,232,.5)}
+
+/* ============ widget: checks ============ */
+.checks{display:grid;gap:9px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.7;cursor:pointer;color:var(--muted)}
+.checks input{appearance:none;width:19px;height:19px;flex:0 0 auto;border-radius:6px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);margin-top:4px;position:relative;transition:.18s}
+.checks input:checked{background:var(--gold);border-color:var(--gold)}
+.checks input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#120c02;font-size:.72rem;font-weight:700}
+.checks input:checked+span{color:var(--text)}
+
+/* ============ widget: fov ============ */
+.frame-box{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0d1119,#070910);border:1px solid var(--line)}
+.fov-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.fov-fig{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);transition:width .3s,height .3s;z-index:2;filter:drop-shadow(0 0 14px rgba(255,255,255,.5))}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:rgba(255,255,255,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,185,66,.18);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--gold);cursor:pointer}
+
+/* ============ widget: ratio ============ */
+.ratio-stage{position:relative;height:150px;border-radius:14px;background:#0a0c12;border:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:26px;padding-bottom:14px}
+.ratio-big,.ratio-small{transition:.35s}
+.ratio-big svg,.ratio-small svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.35))}
+.ratio-small{opacity:.9}
+.ratio-phone{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:.58rem;color:var(--dim)}
+
+/* ============ widget: colour ============ */
+.col-frame{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex}
+.col-a,.col-b,.col-c{height:100%;transition:.45s}
+.col-a{background:#141824;flex:60}
+.col-b{background:#2a3350;flex:30}
+.col-c{background:#f5b942;flex:10}
+.col-frame.chaos .col-a{background:#ff3b5c;flex:34}
+.col-frame.chaos .col-b{background:#a78bfa;flex:33}
+.col-frame.chaos .col-c{background:#3ddc97;flex:33}
+.col-fig{position:absolute;right:16%;bottom:0;width:22px;height:62%}
+.col-fig svg{width:100%;height:100%;filter:drop-shadow(0 0 10px rgba(255,255,255,.5))}
+.col-bars{display:flex;gap:4px;margin-top:10px;height:8px}
+.col-bars i{background:var(--c);border-radius:99px;flex:0 0 var(--w);transition:.4s}
+
+/* ============ widget: jump ============ */
+.jump-stage{position:relative;height:170px;border-radius:14px;background:linear-gradient(180deg,#0a0d14,#070910);border:1px solid var(--line);overflow:hidden}
+.jump-ground{position:absolute;left:0;right:0;bottom:18px;height:1px;background:rgba(255,255,255,.25)}
+.jump-fig{position:absolute;left:50%;bottom:18px;width:26px;height:56px;transform:translateX(-50%)}
+.jump-fig svg{width:100%;height:100%;filter:drop-shadow(0 0 10px rgba(255,255,255,.45))}
+.jump-mark{position:absolute;right:12px;width:44px;height:0;border-top:1px dashed rgba(245,185,66,.5);transition:.3s}
+.jump-mark::after{content:attr(data-h);position:absolute;right:0;top:-18px;font-family:var(--mono);font-size:.6rem;color:var(--gold)}
+
+/* ============ widget: cut timeline ============ */
+.cut-wrap{position:relative}
+.cut-timeline{display:flex;gap:3px;height:64px;border-radius:10px;overflow:hidden;margin-top:4px}
+.cut-timeline i{flex:1;background:linear-gradient(180deg,rgba(58,214,232,.22),rgba(58,214,232,.06));border:1px solid rgba(58,214,232,.22);border-radius:4px;position:relative;transition:.3s}
+.cut-timeline i:nth-child(even){background:linear-gradient(180deg,rgba(245,185,66,.2),rgba(245,185,66,.05));border-color:rgba(245,185,66,.22)}
+.cut-timeline.fast i{border-color:rgba(255,59,92,.35);background:linear-gradient(180deg,rgba(255,59,92,.2),rgba(255,59,92,.05))}
+.cut-playhead{height:2px;background:rgba(255,255,255,.08);position:relative;margin-top:6px}
+.cut-playhead::after{content:"";position:absolute;top:-3px;right:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:sweep 4s linear infinite}
+@keyframes sweep{from{right:0}to{right:calc(100% - 8px)}}
+.jcut{margin-top:18px;display:grid;gap:6px;position:relative}
+.jcut-row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;font-size:.7rem;color:var(--muted);font-weight:700}
+.jcut-track{position:relative;height:12px;border-radius:4px;background:rgba(255,255,255,.06)}
+.jcut-track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.jcut-track .pic{right:0;width:46%;background:rgba(58,214,232,.5)}
+.jcut-track .pic.b{left:0;width:50%;background:rgba(58,214,232,.28)}
+.jcut-track .snd{right:6%;width:46%;background:rgba(245,185,66,.55)}
+.jcut-track .snd.b{left:0;width:44%;background:rgba(245,185,66,.3)}
+.jcut-tag{font-family:var(--font);font-size:.72rem;color:var(--gold);margin-top:2px;padding-right:60px}
+
+/* ============ widget: lufs ============ */
+.lufs{display:grid;gap:9px;margin-bottom:18px}
+.lufs-row{display:grid;grid-template-columns:44px 62px 1fr;gap:8px;align-items:center;font-size:.7rem;color:var(--muted)}
+.lufs-row i{height:10px;border-radius:99px;background:var(--c);width:var(--w);justify-self:start;transition:.4s}
+.lufs-row em{font-style:normal;font-size:.68rem;color:var(--dim)}
+.offset{display:grid;gap:6px}
+.offset-row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;font-size:.7rem;color:var(--muted);font-weight:700}
+.offset-track{position:relative;height:12px;border-radius:4px;background:rgba(255,255,255,.06)}
+.offset-track i{position:absolute;top:0;bottom:0;width:6px;border-radius:3px}
+.offset-track .pic{right:40%;background:var(--cyan)}
+.offset-track .snd{right:34%;background:var(--gold);transition:right .5s}
+.offset-track b{position:absolute;right:8px;top:-2px;font-size:.66rem;color:var(--gold)}
+
+/* ============ widget: caption ============ */
+.cap-phone{position:relative;height:190px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,#1b2436 0%,#0c1017 60%,#070910 100%)}
+.cap-band{position:absolute;left:0;right:0;top:46%;display:grid;place-items:center;padding:6px}
+.cap-band span{color:#fff;font-weight:700;text-align:center;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.9);
+  transition:.3s;font-size:2.1rem;letter-spacing:0}
+.cap-band span.shrunk{font-size:1.12rem;opacity:.85}
+.cap-safe{position:absolute;left:0;right:0;bottom:0;height:22%;background:rgba(255,59,92,.16);border-top:1px dashed rgba(255,59,92,.55)}
+.cap-safe span{position:absolute;left:8px;bottom:4px;font-family:var(--mono);font-size:.55rem;color:#ff9fb0}
+
+/* ============ shape svg ============ */
+#shapeSvg text{font-family:var(--font)}
+.shape-lbl{font-size:11px;font-weight:700}
+.shape-cnt{font-family:var(--mono);font-size:12px;font-weight:700}
+.shape-panel{transition:opacity .5s}
+.shape-panel.gone{opacity:.18}
+.shape-panel.gone .shape-x{opacity:1}
+.shape-x{opacity:0;transition:opacity .35s;font-family:var(--font);font-size:13px;font-weight:700;fill:#ff3b5c}
+
+/* ============ misc responsive ============ */
+@media(max-width:620px){
+  body{font-size:16px;line-height:1.85}
+  section{padding:52px 0}
+  .card{padding:18px}
+  .demo{padding:14px}
+  .hero{padding:44px 0 40px}
+  .phone{width:180px;height:330px}
+  .pipe-row{grid-template-columns:30px 1fr;gap:8px}
+  .pipe-row .gate-tag{grid-column:2;justify-self:start;margin-top:4px}
+  .rule{grid-template-columns:44px 1fr}
+  .topbar-in{padding:8px 12px;flex-wrap:wrap;gap:6px}
+  .brand{font-size:.86rem}
+  .nav{order:2;width:100%;justify-content:flex-start;padding-bottom:2px}
+  .nav a{padding:5px 9px;font-size:.78rem}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<div class="bg-fx"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div class="grain"></div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="brand-dot"></span> من الفكرة للنشر</div>
+    <nav class="nav" id="nav">
+      <a href="#map">الخريطة</a>
+      <a href="#platform">المنصة</a>
+      <a href="#shape">الشكل</a>
+      <a href="#craft">الصنعة</a>
+      <a href="#gates">البوابات</a>
+      <a href="#truth">اللي مقدرناش نقيسه</a>
+      <a href="#rules">القواعد</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</div>
+
+<header class="hero wrap" id="top">
+  <div class="hero-badge">دليل واحد · محدَّث 11 ديسمبر 2026</div>
+  <h1>مش قواعد من رأي. <span class="hl">أرقام مقاسة</span> على شغل حقيقي.</h1>
+  <p class="lead">
+    إزاي المنصة بتوزّع الفيديو، إزاي الشكل اللي بيكسب اتفكك من عشرة أفلام منشورة فريم بفريم،
+    الأرقام اللي كل قسم بيشتغل بيها، والبوابات اللي بتوقف الفيلم قبل ما ينشر — في صفحة واحدة.
+    وكل حتة الدليل فيها ضعيف، مكتوب إنها ضعيفة.
+  </p>
+
+  <div class="stats">
+    <div class="stat"><b class="num" id="statStages">13</b><span>مرحلة في المسار</span></div>
+    <div class="stat"><b class="num" id="statGates">18</b><span>بوابة بتوقف الشغل</span></div>
+    <div class="stat"><b class="num" id="statFilms">10</b><span>أفلام متفككة فريم بفريم</span></div>
+    <div class="stat"><b class="num" id="statRules">65</b><span>قاعدة فيها رقم</span></div>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn primary" href="#platform">ابدأ من المنصة ↓</a>
+    <a class="btn" href="#gates">شوف البوابات</a>
+    <a class="btn" href="#truth">وين الدليل ضعيف</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="map">
+  <div class="reveal">
+    <div class="eyebrow">الخريطة</div>
+    <h2>ثلاث عوالم، وكل واحدة بتحكم اللي بعدها</h2>
+    <p class="lead">الفيديو بيتولد في عالم، بيتقاس في عالم، وبيتحكم فيه عالم تالت مش بتاعك. اللي بيخلط بينهم بيعمل فيديو حلو مايتشافش، أو فيديو بيتشاف ومش محترم.</p>
+  </div>
+
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card reveal">
+      <div class="eyebrow" style="color:var(--cyan);margin-bottom:8px">01 · المنصة</div>
+      <h3>التوزيع</h3>
+      <p class="small muted">ثلاث بوابات آلية: اختبار بذرة، توسّع، دفع فيروسي. مشاهد بيسيب الفيديو في أول ثانية بيتحسب عليه. ده العالم اللي مش بيدك، وعشان كده بيتقاس مش بيتوقّع.</p>
+      <p class="small" style="margin-top:10px"><a href="#platform" class="cyan">إزاي بيوصل ←</a></p>
+    </div>
+    <div class="card reveal">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:8px">02 · الصنعة</div>
+      <h3>الشكل والأرقام</h3>
+      <p class="small muted">إيه اللي بيتحرك في الفريم، بكام ستوب، بأنهي عدسة، على كام ثانية، وبأنهي صوت. ده العالم اللي إيدك فيه بالكامل، وكل رقم فيه متقاس على شغل منشور.</p>
+      <p class="small" style="margin-top:10px"><a href="#craft" class="gold">الأرقام كلها ←</a></p>
+    </div>
+    <div class="card reveal">
+      <div class="eyebrow" style="color:var(--red);margin-bottom:8px">03 · البوابة</div>
+      <h3>المنع</h3>
+      <p class="small muted">18 نقطة توقف بين الفكرة والنشر. البوابة مش استمارة بتتملا، البوابة بتقرا الملف النهائي وبتقول لأ. الفيلم اللي عدّى من غير ما حد يبص عليه، مش عدّى.</p>
+      <p class="small" style="margin-top:10px"><a href="#gates" class="red">المسار كامل ←</a></p>
+    </div>
+  </div>
+
+  <div class="card flat reveal" style="margin-top:16px;border-color:rgba(245,185,66,.25)">
+    <p class="small" style="line-height:2">
+      <strong class="gold">اقرأها بالترتيب ده:</strong> الأول إزاي التوزيع بيشتغل (عشان تعرف إيه اللي بيتقاس أصلاً)،
+      بعدها الشكل اللي أثبت نفسه بالأرقام، بعدها الصنعة اللي بتنفّذ الشكل، وبعدها البوابات اللي بتمنع الشغل الرديء يوصل.
+      وقبل ما تقتنع بأي حاجة، اقرأ قسم <a href="#truth" style="border-bottom:1px solid rgba(255,255,255,.25)">اللي مقدرناش نقيسه</a> — فيه التناقضات اللي في الصفحة دي نفسها.
+    </p>
+  </div>
+</section>
+<section id="platform">
+  <div class="reveal">
+    <div class="eyebrow">01 · المنصة</div>
+    <h2>إزاي الفيديو بيوصل: ثلاث بوابات آلية، وثانية ونص بتقرر</h2>
+    <p class="lead">
+      مفيش حد بيعرف بالظبط إيه اللي بيحصل جوه الخوارزمية، وكل اللي مكتوب عنها تقديرات من ناس بتراقب من برّه.
+      اللي معروف ومتكرر في كل المصادر: المشاهدة الخام بتتحسب على أول فريم، والقرار الحقيقي بيتاخد على
+      <span class="en">Engaged Views</span> — اللي فضلوا بعد الثواني الأولى — وعلى نسبة السحب.
+    </p>
+    <div class="verdict warn reveal" style="margin-top:18px">
+      <strong>تنبيه قبل ما تكمل:</strong> أرقام القسم ده مش مقاسة عندنا. دي أرقام منشورة عن Shorts في 2026، من صفحات بتلخّص كلام صنّاع ومختبرات.
+      بتقول اتجاه، مش قانون. الأرقام اللي مقاسة على شغلنا إحنا في <a href="#shape" style="border-bottom:1px solid rgba(255,255,255,.3)">القسم اللي بعده</a>،
+      وفي آخر الصفحة قايمتين بالأرقام اللي مقدرناش نتأكد منها.
+    </div>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:26px">
+    <div class="card">
+      <div class="eyebrow" style="color:var(--cyan);margin-bottom:8px">البوابة 1</div>
+      <h3>اختبار البذرة</h3>
+      <p class="small muted">الفيديو بيتعرض على كام مية أو كام ألف مشاهد مطابقين. لو أكتر من <b class="num">30%</b> سحبوا في أول لحظة، بيتوقف هنا. مفيش مرحلة تانية.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--cyan);margin-bottom:8px">البوابة 2</div>
+      <h3>التوسّع</h3>
+      <p class="small muted">العدّي من البوابة الأولى بيروح لمجموعات اهتمام أوسع. الحسبة اللي بتتكرر: <b class="num">90%</b> احتفاظ على <b class="num">35</b> ثانية أقوى من <b class="num">45%</b> على <b class="num">90</b> ثانية.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--cyan);margin-bottom:8px">البوابة 3</div>
+      <h3>الدفع الفيروسي</h3>
+      <p class="small muted">إكمال عالي، وإعادة مشاهدة حقيقية، وإشارات رضا: الفيديو بيتفتح على الفيد، والصفحة الرئيسية، والبحث — وأحياناً بعد أسابيع من النشر.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--cyan);margin-bottom:8px">الرقم اللي بيتقاس</div>
+      <h3>المشاهدة الخام مش هي المقياس</h3>
+      <p class="small muted">مشاهدة على أول فريم بتتسجل. اللي بيحرّك التوزيع هو نسبة اللي فضلوا، ونسبة اللي سحبوا، وإعادة المشاهدة. الفرق بين الاتنين هو الفرق بين رقم بيفرح ورقم بيفيد.</p>
+    </div>
+  </div>
+
+  <div class="demo reveal" style="margin-top:22px" id="gateDemo">
+    <div class="demo-head">
+      <div class="demo-title"><span class="live">حي</span> محاكي البوابات الثلاث</div>
+      <div class="controls">
+        <button class="btn sm" data-gate-mode="amateur" aria-pressed="true">حساب مبتدئ · 54% فضلوا</button>
+        <button class="btn sm" data-gate-mode="elite" aria-pressed="false">حساب محترف · 80% فضلوا</button>
+      </div>
+    </div>
+    <canvas id="gateCanvas" height="240" style="width:100%;height:240px"></canvas>
+    <div class="readout">
+      <div><b id="gStayed" class="num">54%</b><span>فضلوا بعد الافتتاحية</span></div>
+      <div><b id="gEngaged" class="num">—</b><span>Engaged Views Rate</span></div>
+      <div><b id="gReach" class="num">—</b><span>وصول متوقع</span></div>
+      <div><b id="gStage" class="num">1</b><span>البوابة اللي وصلها الأغلب</span></div>
+    </div>
+    <p class="note">كل نقطة فيدان مشاهد. اللي بيتوه في بوابة، بيتوه مرة واحدة ومش بيرجع. غيّر الحساب وشوف الفرق في الوصول، مش في الجهد.</p>
+  </div>
+
+  <div class="reveal" style="margin-top:34px">
+    <h3>ثانية ونص: القرار بيتاخد قبل ما العنوان يتقرا</h3>
+    <p class="lead">في الفيد العمودي، المشاهد بيقرر يمشي قبل ما يوصل لعنوانك. اللي بيوقفه تلات حاجات بس: تغيير بصري في الفريم الأول، فجوة فضول مفتوحة في نص الجملة، ونص مقروء جوه المنطقة الآمنة.</p>
+  </div>
+
+  <div class="demo reveal" style="margin-top:18px">
+    <div class="demo-head">
+      <div class="demo-title"><span class="live">حي</span> اختبار الـ 1.5 ثانية</div>
+      <div class="controls">
+        <button class="btn sm" id="hookAm">شغّل هوك مبتدئ</button>
+        <button class="btn sm" id="hookEl">شغّل هوك محترف</button>
+        <button class="btn sm" id="hookSafe" aria-pressed="false">المنطقة الآمنة</button>
+      </div>
+    </div>
+    <div class="grid g2" style="gap:18px;align-items:center">
+      <div style="display:grid;place-items:center">
+        <div class="phone" id="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="phoneScreen">
+            <div class="ph-line ph-top">10,000 FT</div>
+            <div class="ph-hero">✈️</div>
+            <div class="ph-cap" id="phCap">وقع من ١٠ آلاف قدم من غير برشوت — وعاش.</div>
+            <div class="ph-ui">
+              <span>❤︎</span><span>💬</span><span>↗︎</span>
+            </div>
+            <div class="safe-zone" id="safeZone"><span>SAFE ZONE</span></div>
+            <div class="phone-timer"><i id="hookBar"></i></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="readout" style="margin-top:0">
+          <div><b id="hookClock" class="num">0.00s</b><span>ساعة القرار</span></div>
+          <div><b id="hookPct" class="num">—</b><span>احتمال تثبيت الإبهام</span></div>
+        </div>
+        <div class="verdict" id="hookVerdict" style="margin-top:12px">اضغط واحد من الزرارين وشوف الـ <span class="num">1.5</span> ثانية بيمشوا إزاي.</div>
+        <p class="note">الهوك المحترف مش أسرع، هو أوضح: حاجة بتحصل في الفريم الأول، وجملة مفتوحة مش مقفولة، ونص فوق منطقة الأزرار مش تحتها.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g3 reveal" style="margin-top:34px">
+    <div class="card">
+      <h4>وقت المشاهدة: إعادة الضبط كل ثانيتين</h4>
+      <p class="small muted">كل <span class="num">1.5–3</span> ثانية حاجة بتحصل: بوش-إن، تبديل <span class="en">B-roll</span>، جرافيك، صوت. مش عشان السرعة، عشان ساعة انتباه المشاهد تتصفّر. والأهم: الجمل بتتصل بـ«لكن» و«عشان كده»، مش بـ«وبعدين».</p>
+    </div>
+    <div class="card">
+      <h4>آخر ثانيتين: متبيعش</h4>
+      <p class="small muted">«اشترك» في الآخر إشارة إن الفيديو خلص، فالسحب بيبدأ. اقفل على التويست، أو لف الجملة الأخيرة على الفريم الأول. ده أرخص تحسين في القايمة.</p>
+    </div>
+    <div class="card">
+      <h4>الفجوة: التعليقات</h4>
+      <p class="small muted">الفيديو القصير بيجيب تعليقات أقل بكتير من الطويل بالنسبة للمشاهدة — الرقم المتداول <span class="num">31%</span>. عشان كده الأسئلة والترتيبات اللي بتخلي الناس تتخانق في التعليقات بتتحط في الفكرة نفسها، مش في الوصف.</p>
+    </div>
+  </div>
+
+  <div class="demo reveal" style="margin-top:22px">
+    <div class="demo-head">
+      <div class="demo-title"><span class="live">حي</span> منحنى الاحتفاظ: مبتدئ ضد محترف</div>
+      <div class="controls">
+        <button class="btn sm" id="retPlay">شغّل</button>
+        <button class="btn sm" id="retReset">من الأول</button>
+      </div>
+    </div>
+    <svg id="retSvg" viewBox="0 0 900 240" preserveAspectRatio="none" style="width:100%;height:220px;overflow:visible">
+      <defs>
+        <linearGradient id="retGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(245,185,66,.35)"/><stop offset="100%" stop-color="rgba(245,185,66,0)"/>
+        </linearGradient>
+      </defs>
+      <g id="retGrid"></g>
+      <path id="retAmPath" fill="none" stroke="#ff3b5c" stroke-width="2.4" stroke-dasharray="5 5" opacity=".85"/>
+      <path id="retElPath" fill="none" stroke="#f5b942" stroke-width="3"/>
+      <path id="retElFill" fill="url(#retGrad)" stroke="none"/>
+      <g id="retMarks"></g>
+      <line id="retPlayhead" x1="0" y1="0" x2="0" y2="220" stroke="#fff" stroke-width="1.4" opacity="0"/>
+    </svg>
+    <div class="readout">
+      <div><b id="retTime" class="num">0.0s</b><span>الزمن</span></div>
+      <div><b id="retAm" class="num">100%</b><span>احتفاظ · مبتدئ</span></div>
+      <div><b id="retEl" class="num">100%</b><span>احتفاظ · محترف</span></div>
+      <div><b id="retApv" class="num">—</b><span>APV · محترف (محاكاة)</span></div>
+    </div>
+    <p class="note">علامات المحترف: هوك <span class="num">0</span>، بوش-إن <span class="num">7</span>، «لكن» <span class="num">15</span>، تبديل بصري <span class="num">24</span>، باي-أوف + لوب <span class="num">33</span>. المبتدئ بينزل زي السلم، والمحترف بيطلع في كل علامة.</p>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:34px">
+    <div class="card">
+      <h3>التغليف: فريم أول ضد صورة غلاف</h3>
+      <p class="small muted">في الفيد بيتشغّل الفريم الأول لوحده — مفيش غلاف. صورة الغلاف المخصصة (9:16) بتشتغل في صفحة القناة والبحث والرفوف. يعني عندك سطحين، وكل واحد له صورة أولى:</p>
+      <div class="demo" style="margin-top:14px;padding:14px">
+        <div class="controls" style="margin-bottom:12px">
+          <button class="btn sm" id="pkgFeed" aria-pressed="true">الفيد</button>
+          <button class="btn sm" id="pkgGrid" aria-pressed="false">صفحة القناة</button>
+          <button class="btn sm" id="pkgCrop" aria-pressed="false">حدود القص 2:3</button>
+        </div>
+        <div class="pkg" id="pkg">
+          <div class="pkg-frame" id="pkgA">
+            <div class="pkg-scene">
+              <span class="pkg-hl">10,000 FT</span>
+              <span class="pkg-fig"></span>
+              <span class="pkg-cap">وقع وعاش</span>
+            </div>
+            <span class="pkg-tag">FRAME 1</span>
+          </div>
+          <div class="pkg-frame" id="pkgB">
+            <div class="pkg-scene pkg-scene-b">
+              <span class="pkg-big">؟</span>
+              <span class="pkg-sub">10,000 FT</span>
+            </div>
+            <span class="pkg-tag">9:16 COVER</span>
+            <div class="pkg-crop" id="pkgCropLine"></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">في الفيد: الفريم الأول هو الغلاف، فابدأ بصورة مش بنص. في الشبكة: الغلاف 9:16 والموضوع في نص مربع 2:3. عنوان فيه فضول + كلمة بحث، <span class="num">35–50</span> حرف.</p>
+    </div>
+    <div class="card">
+      <h3>الزخم: إمتى تنشر وإيه تعمل بعدها</h3>
+      <p class="small muted">التوقيت مش عامل ترتيب، لكن النشر قبل ساعة من قمة نشاط جمهورك بيدي البوابة الأولى مشاهدين نشطين بسرعة. والقاعدة اللي بتتكرر: متمسحش فيديو بطيء (استنى <span class="num">48–72</span> ساعة)، ولما واحد ينفجر اعمل <span class="num">3–5</span> نسخ بنفس الهيكل فوراً.</p>
+      <div class="demo" style="margin-top:14px;padding:14px">
+        <div class="controls" style="margin-bottom:10px">
+          <button class="btn sm" id="postBad">3 الفجر عشوائي</button>
+          <button class="btn sm" id="postGood">ساعة ونص قبل القمة</button>
+        </div>
+        <div class="heat" id="heat"></div>
+        <div class="readout" style="margin-top:10px">
+          <div><b id="heatV" class="num">—</b><span>سرعة البذرة في أول ساعة (محاكاة)</span></div>
+          <div><b id="heatT" class="num">18:00</b><span>قمة جمهورك</span></div>
+        </div>
+      </div>
+      <p class="note">والجسر: لينك فيديو طويل متعلق بالقصير بيحوّل مشاهدة رخيصة لمشاهدة غالية — بشرط إنه يكون نفس الموضوع، مش إعلان لقناتك.</p>
+    </div>
+  </div>
+</section>
+<section id="shape">
+  <div class="reveal">
+    <div class="eyebrow">02 · الشكل</div>
+    <h2>عشرة أفلام، متفككة فريم بفريم — إيه اللي بيتكرر فيهم فعلاً</h2>
+    <p class="lead">
+      العشرة اتاخدوا من ست قنوات بنقيسها، والترتيب مش بعدد المشاهدات الكلي، هو بمعدل المشاهدة في الساعة
+      (<span class="en">VPH</span>) — يعني السرعة دلوقتي، مش المجموع القديم. فيديو عمره ٣٠ يوم بيعمل
+      <span class="num">19.5K</span> في الساعة، وفيديو عمره يومين بيعمل <span class="num">20.6K</span>؛ الاتنين في القايمة، والفرق بينهم مهم.
+    </p>
+    <div class="verdict warn reveal" style="margin-top:16px">
+      <strong>طريقة القياس وحدودها:</strong> كل فيديو اتفتح على صفحته، والفريمات اتسحبت كل
+      <span class="num">0.4</span> ثانية على كانفس، والتقطيع اتحدد من قفزة التغيّر بين فريمين. يعني أي قطع
+      ممكن يكون بعيد <span class="num">±0.4</span> ثانية. والصوت ما اتسمعش خالص: الصفر كابشن على العشرة بيثبت إن مفيش كلام، ومش بيثبت حاجة عن الموسيقى.
+    </div>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:26px;align-items:start">
+    <div>
+      <div class="tblwrap">
+        <table class="tbl" id="filmTbl">
+          <thead>
+            <tr><th>#</th><th>الفيلم</th><th class="n">VPH</th><th class="n">المدة</th></tr>
+          </thead>
+          <tbody id="filmRows"></tbody>
+        </table>
+      </div>
+      <p class="note">اضغط أي صف: يظهر تحته هيكل الفيلم، والتقطيع اللي اتقاس، والحاجة اللي بتتكرر فيه.</p>
+    </div>
+    <div class="demo" id="filmDetail">
+      <div class="demo-head"><div class="demo-title">اختر فيلم من القايمة</div></div>
+      <p class="small muted">كل فيلم ليه هيكل بيتعاد بنفس الترتيب: كادر مفتوح عليه ليبلات من أول فريم، عقبة واحدة، قوة واحدة بتفشل، وآخر سطر بيقفل السؤال.</p>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:40px">
+    <h3>اللي بيتكرر في العشرة (ومتقاس، مش محسوس)</h3>
+  </div>
+  <div class="grid g4 reveal" style="margin-top:16px">
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">10 / 10</b><p class="small muted" style="margin-top:4px">ليبل جنب شخص في أول نص ثانية. ولا مرة لوجو، ولا مرة كارت عنوان.</p></div>
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">7 / 10</b><p class="small muted" style="margin-top:4px">سؤال على الشاشة في أول ثانية. التلاتة الباقيين بيفتحوا على جملة خبر.</p></div>
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">5 / 10</b><p class="small muted" style="margin-top:4px">الفيلم كله لقطة واحدة متصلة، مفيش قطع خالص.</p></div>
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">10 / 10</b><p class="small muted" style="margin-top:4px">لون تمييز واحد لكل قوة، والفايز بيفضل معاه آخر لون مشبع في آخر فريم.</p></div>
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">5 / 10</b><p class="small muted" style="margin-top:4px">آخر سطر سؤال عن المشاهد («إنت مين فيهم؟»)، والباقي بيقفل بجملة حكم.</p></div>
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">26.1 – 62.3</b><p class="small muted" style="margin-top:4px">ثانية. المتوسط <span class="num">42.3</span>. أطول فيلمين في القايمة من الأربعة الأسرع، فقاعدة «خليه تحت ٤٠» مش اللي بيحصل.</p></div>
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">0</b><p class="small muted" style="margin-top:4px">كابشن كلام على العشرة. كل كلمة مرسومة على الشاشة، ومفيش راوي.</p></div>
+    <div class="card flat"><b class="num gold" style="font-size:1.5rem">4 / 10</b><p class="small muted" style="margin-top:4px">بيقطعوا كل <span class="num">3–6</span> ثواني. يعني القطع اختياري في النوع ده، مش قاعدة.</p></div>
+  </div>
+
+  <div class="demo reveal" style="margin-top:34px">
+    <div class="demo-head">
+      <div class="demo-title"><span class="live">حي</span> الهيكل المشترك، بيتنفذ قدامك</div>
+      <div class="controls">
+        <button class="btn sm" id="shapePanel" aria-pressed="true">أربع قوى</button>
+        <button class="btn sm" id="shapeLane" aria-pressed="false">مسار واحد</button>
+        <button class="btn sm" id="shapePlay">شغّل</button>
+      </div>
+    </div>
+    <svg id="shapeSvg" viewBox="0 0 620 330" style="width:100%;height:auto">
+      <text id="shapeHeader" x="310" y="24" text-anchor="middle" fill="#f5b942" font-family="PlexAr" font-size="17" font-weight="700">مين يفضل واقف بعد الضغط؟</text>
+      <g id="shapeStage"></g>
+    </svg>
+    <div class="readout">
+      <div><b id="shapeStep" class="num">0 / 4</b><span>الخطوة</span></div>
+      <div><b id="shapeLeft" class="num">4</b><span>فضلوا في الكادر</span></div>
+      <div><b id="shapeNow" style="font-size:.95rem">—</b><span>اللي بيحصل</span></div>
+    </div>
+    <p class="note">رسم تخطيطي، مش فريم من فيلم. الغرض إنك تشوف الترتيب: كادر مفتوح عليه الليبلات ← قوة بتفشل وبتتسمى ← العدد بينزل ← آخر فريم فيه واحد واقف والسؤال.</p>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:34px">
+    <div class="card">
+      <h3>الشكل مش الميزة</h3>
+      <p class="small muted">دي أنضف نتيجة في القياس كله، وبتصحّح قراءة قديمة: نفس الشكل، نفس القناة، نفس الشهر، وفرق في المشاهدات بمئات المرات.</p>
+      <div class="tblwrap" style="margin-top:12px;max-height:none">
+        <table class="tbl">
+          <thead><tr><th>القناة</th><th class="n">أعلى فيديو</th><th class="n">آخر فيديوهات</th></tr></thead>
+          <tbody>
+            <tr><td>MindFrame</td><td class="n">32.48M</td><td class="n">697.3K</td></tr>
+            <tr><td>Varkyn</td><td class="n">29.58M</td><td class="n">1.26M</td></tr>
+            <tr><td>Day One</td><td class="n">7.03M</td><td class="n">377K</td></tr>
+            <tr><td>نسخ من الفورمات</td><td class="n">—</td><td class="n">1K – 78K</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">يعني: خط أبيض على أسود مش هو اللي بيكسب. اللي بيكسب هو المقارنة اللي في أول فريم، والخسارة اللي بتتشاف.</p>
+    </div>
+    <div class="card">
+      <h3>الأربع افتتاحيات اللي بتشتغل</h3>
+      <p class="small muted">بترتيب الموثوقية، من اللي اتشاف في العشرة:</p>
+      <div class="rules" style="margin-top:12px">
+        <div class="rule"><div class="id">1</div><div><p>رقم ومسابقة: «يوم ١»، تلات أشكال معلقة على بار، وعدّادات بتقرأ صفر. ده بيحصل في نص ثانية.</p></div></div>
+        <div class="rule"><div class="id">2</div><div><p>شاذّ بصرياً: حاجة غلط في الكادر قبل أي حد يشرحها.</p></div></div>
+        <div class="rule"><div class="id">3</div><div><p>تكلفة مدفوعة مقدماً: الشخص مجروح، أو فاضي الإيد، أو لوحده، والفيلم بيشرح ليه.</p></div></div>
+        <div class="rule"><div class="id">4</div><div><p>تناقض في سطر واحد: الجملة والصورة مختلفين، والمشاهد بيفضل عشان يعرف مين فيهم صح.</p></div></div>
+      </div>
+      <p class="note">والأربعة اللي مابيشتغلوش: لوجو، كارت عنوان، كادر تأسيسي، ومزاج.</p>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px;border-color:rgba(255,59,92,.3);background:rgba(255,59,92,.05)">
+    <h3 class="red">وهنا في تناقض مع نصائح المنصة، ومش هداريه</h3>
+    <p class="small" style="margin-top:8px;line-height:2">
+      نصائح Shorts بتقول: بدّل الصورة كل <span class="num">1.5–3</span> ثانية، والقطع السريع هو اللغة.
+      القياس على العشرة بيقول: نصهم مقطوع ولا مرة، وأقصر لقطة فيهم <span class="num">3.5</span> ثانية، والمتوسط
+      <span class="num">5.5</span>. الاتنين مش غلط بالضرورة — دول نوعين مختلفين: فيديو «إعلان/فيد» بيخاطب إبهام
+      مستعجل، وفيلم ستيك-مان بيبني معنى على كادر ثابت وليبلات بتتقرا.
+    </p>
+    <p class="small" style="margin-top:10px;line-height:2">
+      <b>اللي بيحصل عندنا:</b> بنمشي على <span class="num">3.5</span> ثانية كأرضية و<span class="num">5.5</span> كمتوسط،
+      وبنحافظ على تغيّر بصري حقيقي كل <span class="num">3–6</span> ثواني — يعني الحركة جوه الكادر، مش قطع لمجرد القطع.
+      لو الفيلم اتحوّل لإعلان فيد، الرقم اللي بيتغيّر هو ده.
+    </p>
+  </div>
+</section>
+<section id="craft">
+  <div class="reveal">
+    <div class="eyebrow">03 · الصنعة</div>
+    <h2>الأرقام اللي كل قسم بيشتغل بيها</h2>
+    <p class="lead">
+      كل رقم هنا جاي من حاجة: قياس على فيلم منشور، أو من كود مكتبة مفتوحة المصدر اتقرا في يوم محدد، أو معيار
+      معروف زي <span class="en">WCAG</span> أو <span class="en">EBU R128</span>. القسم اللي ماعندوش رقم بيتكتب
+      «تقدير»، ومابيتكتبش كأنه قاعدة.
+    </p>
+  </div>
+
+  <!-- WRITING -->
+  <div class="card reveal" style="margin-top:26px">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">الكتابة</div>
+        <h3>الفكرة قبل السكريبت</h3>
+        <p class="small muted">لو الفكرة مش ممكن تتكتب في جملة واحدة بالشكل ده، يبقى دي مش فكرة، دي موضوع:</p>
+        <p class="small" style="margin-top:10px;padding:12px 14px;border-right:2px solid var(--gold);background:rgba(245,185,66,.06);border-radius:0 10px 10px 0;line-height:2">
+          <b>مين</b> عايز <b>إيه</b>، و<b>إيه</b> اللي واقف في طريقه، ولو فشل <b>إيه</b> اللي بيتكلفه.
+        </p>
+        <p class="small muted" style="margin-top:12px">وورا الجملة دي أربع إجابات، لو واحدة ناقصة الفيلم مش جاهز: الرهان اللي بيتحرك على الشاشة، خصمين لـأربعة بأسماء، خسارة بتتشاف، وسؤال بيرجع للمشاهد في آخر ثانيتين.</p>
+        <p class="small muted" style="margin-top:10px">السطور: <b class="num">8</b> كلمات أو أقل، سطر واحد لفكرة واحدة، وبعد كل سطر مهم سكون <b class="num">1</b> ثانية على الأقل قبل القطع. الجملة الطويلة بتتقفل، والقصيرة بتتقرأ.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head"><div class="demo-title"><span class="live">حي</span> اختبر فكرتك</div></div>
+        <div class="checks">
+          <label><input type="checkbox" data-idea="1"><span>في رقم أو عدّاد بيتحرك، والمشاهد شايفه</span></label>
+          <label><input type="checkbox" data-idea="2"><span>في خصمين لـ٤، كل واحد ليه اسم جنبه على الشاشة</span></label>
+          <label><input type="checkbox" data-idea="3"><span>في حد بيخسر بشكل مرئي قبل ثانية ١٥</span></label>
+          <label><input type="checkbox" data-idea="4"><span>آخر سطر سؤال عن المشاهد، مش دعوة للاشتراك</span></label>
+        </div>
+        <div class="verdict fail" id="ideaVerdict" style="margin-top:14px"><b>موضوع.</b> ناقص <span class="num" id="ideaCount">4</span> من أربعة. الموضوع بيتشرح، والفكرة بتتصوّر.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA -->
+  <div class="card reveal" style="margin-top:16px">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--cyan)">الكاميرا</div>
+        <h3>العدسة قرار، مش ذوق</h3>
+        <p class="small muted">عدسة واحدة لكل مشهد، والغالق نص الفريم (زاوية <span class="num">180°</span>): <span class="num">1/60</span> عند <span class="num">30</span> فريم، <span class="num">1/48</span> عند <span class="num">24</span>. نص الفريم هو مقدار البلور اللي العين بتقراه طبيعي؛ الغالق الكامل بيلطّخ، والربع بيعمل ستروب.</p>
+        <p class="small muted" style="margin-top:10px">وفي ٩:١٦ العرض العمودي هو القيد: عدسة <span class="num">35mm</span> بتدي <span class="num">37.8°</span> رأسياً، وده بيكفي شخص من راسه لرجله على مسافة <span class="num">3</span> متر. احسب المسافة، ماتخمنهاش.</p>
+        <p class="small muted" style="margin-top:10px">الكادر: هيدروم <span class="num">5–10%</span>، والعين على التلت العلوي. وسيب يمين الشاشة <span class="num">15%</span> فاضية (عمود الأيقونات) وتحتها <span class="num">20%</span> (الكابشن وشريط التقدم). النص اللي فيها نص محدش بيقراه.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head"><div class="demo-title"><span class="live">حي</span> مدى الرؤية</div></div>
+        <div class="frame-box" id="fovBox">
+          <div class="fov-grid"></div>
+          <svg class="fov-fig" id="fovFig" viewBox="0 0 40 100" width="34" height="84" aria-hidden="true">
+            <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round">
+              <circle cx="20" cy="12" r="10" fill="#fff" stroke="none"/>
+              <path d="M20 22 V54 M20 30 L6 44 M20 30 L34 44 M20 54 L10 86 M20 54 L30 86"/>
+            </g>
+          </svg>
+        </div>
+        <input type="range" id="fovRange" min="18" max="135" value="35" step="1" style="width:100%;margin-top:14px">
+        <div class="readout">
+          <div><b id="fovF" class="num">35mm</b><span>البعد البؤري</span></div>
+          <div><b id="fovH" class="num">54.4°</b><span>أفقي</span></div>
+          <div><b id="fovV" class="num">37.8°</b><span>رأسي</span></div>
+        </div>
+        <p class="note" id="fovNote">عدسة محايدة: بتحكي من غير ما تزوّد دراما.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT -->
+  <div class="card reveal" style="margin-top:16px">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">الإضاءة</div>
+        <h3>النسبة قرار، والفرق بين الشكل والخلفية هو الفيلم</h3>
+        <p class="small muted">النسبة بتتقاس بالستوب، والستوب مضاعفة: <span class="num">2:1</span> ناعم تجاري، <span class="num">4:1</span> درامي، <span class="num">8:1</span> نوار، <span class="num">16:1</span> سيلويت. اختار النسبة لكل بيت، مش للفيلم كله — الفيلم اللي بيقف على نسبة واحدة بيبقى ليه مزاج واحد ومفيش حكاية.</p>
+        <p class="small muted" style="margin-top:10px">والرقم اللي بيوجع: الشكل لازم يبقى أعلى من الخلفية <b>٣ ستوب</b> على الأقل، وإلا بيختفي عند <span class="num">60</span> بكسل — وده المقاس اللي أغلب الناس بتشوف بيه. والنور بيقل مع مربع المسافة: ضاعف المسافة، تخسر ستوبين.</p>
+        <p class="small muted" style="margin-top:10px">والنص: تباين <span class="num">4.5:1</span> على الأقل (WCAG AA). ده الرقم الوحيد في القسم ده اللي معيار مكتوب، مش عرف.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head">
+          <div class="demo-title"><span class="live">حي</span> الشكل عند 60 بكسل</div>
+          <div class="controls">
+            <button class="btn sm" data-ratio="1">1:1</button>
+            <button class="btn sm" data-ratio="2">2:1</button>
+            <button class="btn sm" data-ratio="4">4:1</button>
+            <button class="btn sm" data-ratio="8" aria-pressed="true">8:1</button>
+            <button class="btn sm" data-ratio="16">16:1</button>
+          </div>
+        </div>
+        <div class="ratio-stage" id="ratioStage">
+          <div class="ratio-big"><svg viewBox="0 0 60 100" width="60" height="100"><g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="30" cy="16" r="10" fill="#fff" stroke="none"/><path d="M30 26 V58 M30 34 L14 48 M30 34 L46 48 M30 58 L18 86 M30 58 L42 86"/></g></svg></div>
+          <div class="ratio-small"><svg viewBox="0 0 60 100" width="22" height="37"><g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="30" cy="16" r="10" fill="#fff" stroke="none"/><path d="M30 26 V58 M30 34 L14 48 M30 34 L46 48 M30 58 L18 86 M30 58 L42 86"/></g></svg></div>
+          <div class="ratio-phone"><span>60 px</span></div>
+        </div>
+        <div class="readout">
+          <div><b id="ratioStops" class="num">3</b><span>ستوب بين الشكل والخلفية</span></div>
+          <div><b id="ratioUse" style="font-size:.9rem">نوار</b><span>بيت التخلص من الخصم</span></div>
+        </div>
+        <p class="note" id="ratioNote">الشكل بيقرا كسيلويت. أقل من كده بيبقى بقعة.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOUR -->
+  <div class="card reveal" style="margin-top:16px">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--violet)">اللون</div>
+        <h3>٦٠ / ٣٠ / ١٠، ولون واحد لكل قوة</h3>
+        <p class="small muted">٦٠٪ اللون الأساسي (غالباً قيمة الخلفية، مش لون)، ٣٠٪ العالم حوالين الشخص، ١٠٪ لون التمييز — وهو اللون المشبع الوحيد في الكادر. لو التمييز عدّى ١٠٪ من البكسلات، مابقاش تمييز. اتقاس على الفريم، مش بالعين.</p>
+        <p class="small muted" style="margin-top:10px">تلاتة ألوان مشبعة كتير على الفيلم كله. والفايز بيفضل معاه آخر لون مشبع في آخر فريم — الجملة دي بتعمل شغل حكائي أكتر من أي سطر نص.</p>
+        <p class="small muted" style="margin-top:10px">وقوس لوني واحد لكل فيلم: دافي ← بارد (الأمل بيمشي)، أو بارد ← دافي (الوصول)، أو انهيار التشبع لحد لون واحد. قوسين مش قوس.</p>
+        <p class="small muted" style="margin-top:10px">تقنياً: <span class="en">BT.709</span>، رينج محدود، <span class="num">yuv420p</span>، لافتة <span class="num">16–235</span>. أي حاجة برّه بتتكليب، والتمييز المكلوب بقعة لون مالهاش شكل.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head">
+          <div class="demo-title"><span class="live">حي</span> نسبة التوزيع</div>
+          <div class="controls">
+            <button class="btn sm" id="colGood" aria-pressed="true"><span class="en">60 / 30 / 10</span></button>
+            <button class="btn sm" id="colBad" aria-pressed="false">تلات ألوان مشبعة</button>
+          </div>
+        </div>
+        <div class="col-frame" id="colFrame">
+          <div class="col-a"></div><div class="col-b"></div><div class="col-c"></div>
+          <div class="col-fig"><svg viewBox="0 0 40 100" aria-hidden="true"><g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><circle cx="20" cy="12" r="10" fill="#fff" stroke="none"/><path d="M20 22 V54 M20 30 L6 44 M20 30 L34 44 M20 54 L10 86 M20 54 L30 86"/></g></svg></div>
+        </div>
+        <div class="col-bars" id="colBars">
+          <i style="--w:60%;--c:#141824"></i><i style="--w:30%;--c:#2a3350"></i><i style="--w:10%;--c:#f5b942"></i>
+        </div>
+        <p class="note" id="colNote">٦٠ أساسي · ٣٠ ثانوي · ١٠ تمييز. الفريم بيقرا من نظرة.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTION -->
+  <div class="card reveal" style="margin-top:16px">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--green)">الحركة</div>
+        <h3>الوزن في التوقف، مش في الحركة</h3>
+        <p class="small muted">الجاذبية <span class="num">9.81</span>، وارتفاع القفزة بيتحدد من زمن الطيران: <span class="num">h = g t² / 8</span>. نص ثانية في الهوا = <span class="num">30.7</span> سنتيمتر. أي حاجة بتفضل في الهوا أكتر من كده بتبقى طايرة، والطيران بيتقرأ رخيص.</p>
+        <p class="small muted" style="margin-top:10px">التجهيز قبل الحركة: <span class="num">3–6</span> فريمات رجوع لورا — أكتر حركة ناقصة في الشغل. التأثير والتشويه <span class="num">1–2</span> فريم، والإمساك بيفضل لحد لحظة الإفلات.</p>
+        <p class="small muted" style="margin-top:10px">والسكواتش بيحفظ المساحة: لو الطول اتشد <span class="num">k</span>، العرض بينكمش <span class="num">1/√k</span>. شد <span class="num">1.2</span> رأسي = <span class="num">0.913</span> أفقي. اللي بيحفظ المساحة بيتقرأ مطاط، واللي بيغيّرها بيتقرأ باج في السكيل.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head">
+          <div class="demo-title"><span class="live">حي</span> زمن الطيران ← الارتفاع</div>
+          <div class="controls"><button class="btn sm" id="jumpPlay">اقفز</button></div>
+        </div>
+        <div class="jump-stage"><div class="jump-fig" id="jumpFig"><svg viewBox="0 0 40 100" aria-hidden="true"><g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><circle cx="20" cy="12" r="10" fill="#fff" stroke="none"/><path d="M20 22 V54 M20 30 L6 44 M20 30 L34 44 M20 54 L10 86 M20 54 L30 86"/></g></svg></div><div class="jump-ground"></div><div class="jump-mark" id="jumpMark"></div></div>
+        <input type="range" id="jumpRange" min="20" max="60" value="50" step="1" style="width:100%;margin-top:10px">
+        <div class="readout">
+          <div><b id="jumpT" class="num">0.50s</b><span>زمن الطيران</span></div>
+          <div><b id="jumpH" class="num">30.7cm</b><span>أقصى ارتفاع</span></div>
+          <div><b id="jumpRead" style="font-size:.9rem">قفزة مقصودة</b><span>بيتقرا كـ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT -->
+  <div class="card reveal" style="margin-top:16px">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--cyan)">الإيقاع</div>
+        <h3>أقصر لقطة ٣.٥ ثانية، والمتوسط ٥.٥</h3>
+        <p class="small muted">فيلم <span class="num">40</span> ثانية = <span class="num">6–8</span> لقطات، مش ٢٠. والقطع ييجي جوه الحركة، مش قبلها ولا بعدها. لو مفيش حركة تقطع عليها، اقطع على صوت.</p>
+        <p class="small muted" style="margin-top:10px">والصوت بيسبق الصورة <span class="num">2–6</span> فريمات عند القطع: القطع اللي صوته بيوصل بالظبط مع الفريم بيتقرأ ميكانيكي عند <span class="num">30</span> فريم. فريمين تقديم أرخص تحسين متاح.</p>
+        <p class="small muted" style="margin-top:10px">قوس الطاقة: افتح واطي، بدّل عالي/واطي في النص، واقفل عند الذروة. أكثف لقطة تبقى التانية أو التالتة من الآخر — مش عند الذروة. وكروت التنفس <span class="num">1.8</span> ثانية، من اتنين لأربعة في الفيلم.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head">
+          <div class="demo-title"><span class="live">حي</span> ٤٠ ثانية، طريقتين</div>
+          <div class="controls">
+            <button class="btn sm" id="cutFast" aria-pressed="false">قطع كل ثانية</button>
+            <button class="btn sm" id="cutSlow" aria-pressed="true">٥.٥ ثانية</button>
+          </div>
+        </div>
+        <div class="cut-timeline" id="cutTimeline"></div>
+        <div class="cut-playhead" id="cutHead"></div>
+        <div class="readout">
+          <div><b id="cutCount" class="num">7</b><span>عدد اللقطات</span></div>
+          <div><b id="cutAvg" class="num">5.5s</b><span>متوسط اللقطة</span></div>
+          <div><b id="cutVerdict" style="font-size:.9rem">مقروء</b><span>الحكم</span></div>
+        </div>
+        <div class="jcut">
+          <div class="jcut-row"><span>الصورة</span><div class="jcut-track"><i class="pic"></i><i class="pic b"></i></div></div>
+          <div class="jcut-row"><span>الصوت</span><div class="jcut-track"><i class="snd"></i><i class="snd b"></i></div></div>
+          <div class="jcut-tag" id="jcutTag">↑ الصوت بيوصل قبل الصورة بفريمين</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUND -->
+  <div class="card reveal" style="margin-top:16px">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--red)">الصوت</div>
+        <h3>بيتقاس على الملف المشفّر، لا بالأذن</h3>
+        <p class="small muted">يوتيوب بيطبّع على حوالي <span class="num">−14 LUFS</span> وبينزّل بس، عمره ما بيرفع. فيلم متعمول على <span class="num">−9</span> بيتنزّل ويخسر الديناميكية، وفيلم على <span class="num">−20</span> بيشتغل واطي وصغير. وسقف الذروة <span class="num">−1 dBTP</span>.</p>
+        <p class="small muted" style="margin-top:10px">والتراك المشفّر بيتأخر بحوالي <span class="num">2048</span> سامبل — يعني <span class="num">1.28</span> فريم عند <span class="num">30</span> فريم. الرقم مش قابل للنقل بين بايبلاينات: اتقاس في ستوديو تاني <span class="num">2032</span> و<span class="num">2066</span>. يتقاس مرة على بايبلاينك ويتعوّض في المعادلة مرة واحدة.</p>
+        <p class="small muted" style="margin-top:10px">والسكوت أداة: تحت <span class="num">−60</span> ديسيبل، بمدخل ومخرج، وقبل السطر اللي لازم يقع. والسكوت اللي عند <span class="num">−40</span> ده ضجيج غرفة، بيتقرأ غلطة.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head">
+          <div class="demo-title"><span class="live">حي</span> سلّم الجهارة والتأخير</div>
+          <div class="controls"><button class="btn sm" id="soundFix">صحّح التأخير</button></div>
+        </div>
+        <div class="lufs">
+          <div class="lufs-row"><span class="num">−9</span><em>بيتنزّل</em><i style="--w:100%;--c:#ff3b5c"></i></div>
+          <div class="lufs-row"><span class="num">−14</span><em>الهدف</em><i style="--w:76%;--c:#3ddc97"></i></div>
+          <div class="lufs-row"><span class="num">−20</span><em>واطي</em><i style="--w:44%;--c:#3ad6e8"></i></div>
+        </div>
+        <div class="offset">
+          <div class="offset-row"><span>الصورة</span><div class="offset-track"><i class="pic"></i></div></div>
+          <div class="offset-row"><span>الصوت</span><div class="offset-track"><i class="snd" id="offSnd"></i></div></div>
+          <div class="offset-row"><span>الفارق</span><div class="offset-track"><b class="num" id="offVal">+1.28f</b></div></div>
+        </div>
+        <p class="note" id="soundNote">التأخير مش إحساس، هو رقم بيتقاس مرة ويتعوّض مرة.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARABIC ON SCREEN -->
+  <div class="card reveal" style="margin-top:16px;border-color:rgba(58,214,232,.28)">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--cyan)">العربي على الشاشة</div>
+        <h3>كلمتين لتلاتة، وبخط نسخ مش سانس</h3>
+        <p class="small muted">القواعد دي مش تفضيلات، كل واحدة طلعت من غلطة اتنشرت:</p>
+        <div class="rules" style="margin-top:12px">
+          <div class="rule"><div class="id">1</div><div><p>كلمتين لتلاتة في السطر، مش أربعة. أربع كلمات بتجبر التصغير لحد حوالي <span class="num">50</span> بكسل، وعند المقاس ده الحروف اللي بتفرقها نقطة بتبقى متشابهة.</p></div></div>
+          <div class="rule"><div class="id">2</div><div><p>خط <span class="en">Noto Naskh Arabic</span> العريض، مش السانس. في النسخ البه المتوسط ليه بطن تحت السطر والياء سنة مسطحة، فالحروف بتتفرق بالشكل مش بالنقط بس.</p></div></div>
+          <div class="rule"><div class="id">3</div><div><p>كل كابشن على الأقل <span class="num">60</span> بكسل فوق <span class="num">y=1248</span> — ده أول المكان اللي يوتيوب بيغطيه بالعنوان والقناة والأزرار. النطاق بتاعنا <span class="num">y 997–1146</span>.</p></div></div>
+          <div class="rule"><div class="id">4</div><div><p>العربي يتأكد بقراءة الفريم من الـ <span class="en">mp4</span> المشفّر، مش من معاينة <span class="en">PNG</span>. الكلمة المشكوك فيها: عدّ مكونات النقط بدل ما تثق في العين.</p></div></div>
+        </div>
+        <p class="note">والمنطقة الآمنة (1080×1920): المساحة الحرة <span class="num">x 48–888</span>، <span class="num">y 288–1248</span>. اليمين <span class="num">192</span> بكسل لأزرار التفاعل، وتحت <span class="num">672</span> بكسل للعنوان والقناة والصوت.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-head">
+          <div class="demo-title"><span class="live">حي</span> كلمتين ضد أربعة</div>
+          <div class="controls">
+            <button class="btn sm" id="capTwo" aria-pressed="true">كلمتين</button>
+            <button class="btn sm" id="capFour" aria-pressed="false">أربع كلمات</button>
+          </div>
+        </div>
+        <div class="cap-phone">
+          <div class="cap-band"><span id="capText">وقع وعاش</span></div>
+          <div class="cap-safe"><span>1248</span></div>
+        </div>
+        <div class="readout">
+          <div><b id="capSize" class="num">84px</b><span>حجم الخط الفعلي</span></div>
+          <div><b id="capRead" style="font-size:.9rem">مقروء</b><span>على الموبايل</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="gates">
+  <div class="reveal">
+    <div class="eyebrow">04 · البوابات</div>
+    <h2>13 مرحلة، و18 بوابة. والبوابة مش استمارة</h2>
+    <p class="lead">
+      الفيلم بيمشي في مسار: فكرة، سكريبت، ستوري بورد، إخراج، أصول لكل قسم، مونتاج، إيقاع، صوت، بوابة، تغليف، نشر، أول ساعة، تعلّم.
+      كل مرحلة ليها بوابة، والبوابة بتوقف اللي بعدها لو ماعدّتش. مش تحسين، مش ملاحظة — توقف.
+    </p>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:26px;align-items:start">
+    <div class="card" style="padding:14px">
+      <div class="pipe" id="pipe"></div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="demo" id="gateDetail">
+        <div class="demo-head"><div class="demo-title">اختر مرحلة</div></div>
+        <p class="small muted">كل مرحلة: المهارة المسؤولة، البوابة اللي فيها، والحاجة اللي بتوقفها.</p>
+      </div>
+      <div class="card">
+        <h4>أربع قواعد للبوابة نفسها</h4>
+        <div class="rules" style="margin-top:12px">
+          <div class="rule"><div class="id">1</div><div><p>البوابة بتقرا الملف، مش رأي اللي عمل الفيلم. الصوت والهوك والبصمة كلهم من الملف المشفّر.</p></div></div>
+          <div class="rule"><div class="id">2</div><div><p>اللي بيراجع مش اللي عمل. فيلم راجعه صاحبه مااتراجعش.</p></div></div>
+          <div class="rule"><div class="id">3</div><div><p>كل مهارة بتسيب رقم، مش «استخدمنا إضاءة» — «الشخصية ٣.١ ستوب فوق الخلفية».</p></div></div>
+          <div class="rule"><div class="id">4</div><div><p>المهارة اللي ماتقاستش بتتكتب «ماتقاستش» بسبب، مش فاضية. والفيلم اللي بعده لازم يشتغل جوه السجل.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo reveal" style="margin-top:22px">
+    <div class="demo-head">
+      <div class="demo-title"><span class="live">حي</span> جرّب تعطّل فيلم: اختار العيوب وشوف مين بيمسكه</div>
+      <div class="controls"><button class="btn sm primary" id="gateRun">شغّل البوابات</button></div>
+    </div>
+    <div class="chips" id="defects" style="margin-bottom:14px"></div>
+    <div id="gateResults" class="grid" style="gap:8px"></div>
+  </div>
+
+  <div class="card reveal" style="margin-top:26px">
+    <h3>قاعدة النسخة، والقياس، والملف</h3>
+      <p class="small muted"><b>قبل أي رقم نسخة:</b> فرق الفريمات عند كل قطع (٥ قطع، كل واحد ١٥ فريم أو أكتر من أرضية اللقطة)، والسطور الختامية لوحدها، ومفيش شخص بيعبر كارت أو ليبل. غير كده دي تجربة، وملهاش رقم. وقبل أي إنكود: ستيل واحد لوحده، وعدد تعريفات كل دالة اتعدلت لازم يكون ١.</p>
+      <p class="small muted" style="margin-top:10px"><b>الهوك:</b> ١٤ انتقال من أول ١٥ فريم، والفريم صفر مش قراءة لوحده. الانتقال ميت لو أقل من <span class="num">0.1%</span> عند فرق رمادي أكبر من <span class="num">10</span> على <span class="num">960×540</span>. ومؤشر <span class="en">MAD</span> للتشخيص بس.</p>
+      <p class="small muted" style="margin-top:10px"><b>الملف:</b> كل فيلم بيسيب ملف <span class="en">JSON</span> فيه المهارات وأرقامها وكل بوابة عدّت أو فشلت — حتى اللي ماتشغلتش بتتكتب «ماتشغلتش». ومن الملفات دي بيطلع تقرير: أنهي مهارة مااتستخدمتش، وأنهي مهارة اتستخدمت ومااتغيرتش، وأنهي بوابة عمرها ما رفضت فيلم.</p>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px;border-color:rgba(255,59,92,.3);background:rgba(255,59,92,.045)">
+    <h3 class="red">أول تشغيل حقيقي للمسار، بنتيجته</h3>
+    <p class="small" style="margin-top:8px;line-height:2">
+      على خمسة أفلام: <b>ولا فيلم</b> كان ليه سجل كامل. اختبار على نسخة قديمة كشف إن الهوك ماعدّاش، وتجربة الصوت كشفت الخلفية المستمرة.
+      وده كان فحص بأثر رجعي، مش منع نشر. وأهم رقم: <b class="num">18</b> مهارة من <b class="num">21</b> مفيش دليل مسجّل على استخدامها في العينة.
+      يعني المسار نفسه مكتوب أحسن من تنفيذه — وده بالظبط اللي البوابات موجودة عشانه.
+    </p>
+  </div>
+</section>
+
+<section id="truth">
+  <div class="reveal">
+    <div class="eyebrow">05 · الصدق</div>
+    <h2>اللي مقدرناش نقيسه، والتناقضات اللي في الصفحة دي نفسها</h2>
+    <p class="lead">
+      صفحة بتدّعي اليقين أقل قيمة من صفحة بتوريك وين الدليل رقيق. كل بند هنا اتفحص وطلع ضعيف، أو مش قابل للقياس من برّه، أو بيتناقض مع بند تاني.
+    </p>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:24px">
+    <div class="card">
+      <div class="eyebrow" style="color:var(--red)">تناقض 1</div>
+      <h4>إيقاع القطع: النص بيقول حاجة، والقياس بيقول حاجة تانية</h4>
+      <p class="small muted" style="margin-top:8px">تفكيك الفيلم الأول بيقول في الوصف «مشاهد بتتغير كل <span class="num">3.5–4</span> ثانية». ونفس التفكيك، في نفس الصفحة، بيعرض قياسه هو: قفزات عند <span class="num">0.4، 9.2، 18.0–20.4، 23.6، 26.8، 32.0–32.4، 40.8</span>. سبع مجموعات على <span class="num">43.7</span> ثانية = تمن مشاهد، كل <span class="num">5.5</span> ثانية تقريباً.</p>
+      <p class="small muted" style="margin-top:8px">الرقم اللي استخدمناه في الفيلم بتاعنا هو رقم النص (<span class="num">3.90</span> ثانية للقطة، ١٢ لقطة)، والرقم المقاس موجود جنبه. الاتنين في السجل، ومحدش فيهم اتشال.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--red)">تناقض 2</div>
+      <h4>«مفيش موسيقى» قاعدة عندنا، مش قاعدة في النوع</h4>
+      <p class="small muted" style="margin-top:8px">صفر كابشن على العشرة بيثبت إن مفيش كلام. ومابيقولش أي حاجة عن الموسيقى ولا المؤثرات — التفكيك بيقول ده بنفسه في حدوده. القاعدة اللي بنشتغل بيها («مفيش موسيقى، تصميم صوت بس») قرار بيتّاخد عندنا، واتكتب في السجل كقرار، مش كنتيجة قياس.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--red)">تناقض 3</div>
+      <h4>ادعاء «رقم قابل للعدّ» اللي فشل في الفحص</h4>
+      <p class="small muted" style="margin-top:8px">التفكيك قال إن في رقم قابل للعدّ على الشاشة في خمسة من عشرة، و«في كل واحد من الأربعة الأوائل». الفحص على الفريمات بيقول حاجة تانية: أعلى فيلم في القايمة (<span class="en">They Laughed</span>، <span class="num">42.9K</span> VPH) مفيش فيه رقم ولا عدّاد في أي فريم. فالادعاء ده <b>مش مستخدم كقاعدة</b> هنا، واللي مستخدم هو اللي اتشاف: عدّاد بيتحرك موجود في بعضهم بقوة، ومش شرط للنوع كله.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--gold)">حد</div>
+      <h4>الاحتفاظ ونسبة السحب مش منشورين</h4>
+      <p class="small muted" style="margin-top:8px">يوتيوب مابينشرش متوسط مدة المشاهدة ولا بيانات السحب. أي رقم هنا عن الاحتفاظ هو إما من صاحب الفيديو نفسه، أو من منصة تحليل خارجية بتقدّر. مفيش رقم في الصفحة دي بيقول «الناس سابت الفيديو هنا».</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--gold)">حد</div>
+      <h4>الصوت ماتسمعش</h4>
+      <p class="small muted" style="margin-top:8px">مفيش استماع ولا تحليل صوت على الأفلام العشرة. كل ما قيل عن الصوت مبني على غياب كابشن الكلام وعلى كريدت التراك. وأي رقم صوت في الصفحة دي هو من مقاسات على ملفاتنا إحنا، أو من كود مكتبة مفتوحة المصدر.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--gold)">حد</div>
+      <h4>العشرة مش «الأكثر تداولاً على يوتيوب»</h4>
+      <p class="small muted" style="margin-top:8px">دول عشرة من ست قنوات بنقيسها، مش قايمة المنصة. قناة عمرنا ما قسناها ممكن يكون عندها فيديو أكبر. وفيديو منهم (الأصلي رقم ٩) كان مرفوع وقت القراءة، فاتاخد بديله، والبديل ده ماتفككش فريم بفريم بنفس العمق.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--gold)">حد</div>
+      <h4>الأرقام لحظة، والقايمة بتتحرك</h4>
+      <p class="small muted" style="margin-top:8px">كل رقم في القايمة اتقرا في <span class="num">10</span> ديسمبر <span class="num">2026</span> بين <span class="num">18:00</span> و<span class="num">18:15</span> بتوقيت القاهرة، من صفحات إحصاءات خارجية. معدل المشاهدة في الساعة بيتحرك خلال اليوم. رقم من غير تاريخه مالوش قيمة.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="color:var(--gold)">حد</div>
+      <h4>الشكل مش محتكر، والفورمات بيتشبع</h4>
+      <p class="small muted" style="margin-top:8px">نفس القناة، نفس الشكل: <span class="num">32.48M</span> على فيديو، و<span class="num">697.3K</span> على اللي بعده. ونسخ من الفورمات بتقع بين <span class="num">1K</span> و<span class="num">78K</span>. يعني اللي بتتعلمه من الشكل هو الحد الأدنى، مش الوصفة.</p>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <h3>أرقام من الصفحات المرجعية، بنكررها كادعاء مش كقياس</h3>
+    <p class="small muted" style="margin-top:6px">الأرقام دي جاية من مصادر منشورة عن خوارزمية Shorts، مفيش حد عندنا قاسها:</p>
+    <div class="tblwrap" style="margin-top:12px;max-height:none">
+      <table class="tbl">
+        <thead><tr><th>الادعاء</th><th class="n">الرقم</th><th>حالته</th></tr></thead>
+        <tbody>
+          <tr><td>APV المستهدف على فيلم ٣٥ ثانية</td><td class="n">92–106%</td><td class="muted">مصدر منشور، مش مقاس</td></tr>
+          <tr><td>فجوة التعليقات: القصير مقابل الطويل</td><td class="n">31%</td><td class="muted">مصدر منشور، مش مقاس</td></tr>
+          <tr><td>معدل النشر الأمثل أسبوعياً</td><td class="n">3–7</td><td class="muted">توصية، مش قياس</td></tr>
+          <tr><td>90% احتفاظ على 35 ثانية أقوى من 45% على 90 ثانية</td><td class="n">—</td><td class="muted">منطق سليم، بلا بيانات منشورة</td></tr>
+          <tr><td>البوابة التالتة بتبدأ عند</td><td class="n">10M+</td><td class="muted">تقدير من مراقبين خارجيين</td></tr>
+          <tr><td>غلاف 9:16 مخصص لكل صنّاع محتوى موثّقين</td><td class="n">2026</td><td class="muted">اتأكد من مصدره، بيتغيّر</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px;border-color:rgba(58,214,232,.3);background:rgba(58,214,232,.04)">
+    <h3 class="cyan">والقاعدة اللي بتخلّي الصفحة دي تنفع</h3>
+    <p class="small" style="margin-top:8px;line-height:2">
+      مفيش رقم من غير تاريخ ومصدر ونوع: <b>اتقرا</b> من صفحة، أو <b>اتشاف</b> في فريم، أو <b>اتفترض</b>. التلاتة بيتكتبوا مختلفين.
+      ولما رقم جديد يخالف قاعدة هنا، <b>القاعدة هي اللي تتغير</b>، مش الرقم. والتحليل بيتعاد، مش بيتحفظ: النوع ده بيتغير كل أسبوع.
+    </p>
+  </div>
+</section>
+<section id="rules">
+  <div class="reveal">
+    <div class="eyebrow">06 · القواعد</div>
+    <h2>القواعد كلها، برقمها وقسمها</h2>
+    <p class="lead">
+      كل قاعدة ليها رقم ثابت وعمرها ما بيتغيّر — عشان الرفض اللي حصل من تلات شهور يفضل قابل للبحث بالرقم اللي اتاخد ساعتها.
+      فلتر بالقسم، أو دوّر في النص.
+    </p>
+  </div>
+
+  <div class="reveal" style="margin-top:22px">
+    <div class="chips" id="ruleChips" style="margin-bottom:14px"></div>
+    <input id="ruleSearch" type="search" placeholder="دوّر: قطع، لون، LUFS، كابشن…" style="width:100%;padding:11px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);font-family:var(--font);font-size:.92rem;margin-bottom:14px">
+    <div class="rules" id="ruleList"></div>
+    <p class="note" id="ruleCount">—</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid g2" style="gap:24px">
+      <div>
+        <h4 style="color:var(--text)">إيه الصفحة دي</h4>
+        <p class="small" style="margin-top:6px;line-height:1.95">
+          صفحة واحدة بتجمع تلات حاجات: منطق التوزيع على المنصة، الشكل اللي اتفكك من عشرة أفلام منشورة فريم بفريم،
+          ومسارات الإنتاج بالبوابات اللي بتوقف الشغل قبل النشر. مبنية عشان تتقرا على موبايل على نت بطيء:
+          صفحة واحدة، من غير أي طلب خارجي، ومن غير صور.
+        </p>
+        <p class="small" style="margin-top:10px;line-height:1.95">
+          الصفحة حيّة: كل ما القياس يتعاد، الأرقام والقواعد بتتحدّث، والقديم بيتحفظ بتاريخه جنب الجديد.
+        </p>
+      </div>
+      <div>
+        <h4 style="color:var(--text)">المصادر والتواريخ</h4>
+        <div class="srcs">
+          <span>· تفكيك عشرة أفلام: قراءة <span class="num">10 ديسمبر 2026</span>، فريمات كل <span class="num">0.4</span> ثانية، معدلات مشاهدة من صفحات إحصاءات خارجية.</span>
+          <span>· أرقام الخوارزمية: صفحات مرجعية منشورة عن Shorts 2026 — كادعاءات، مش كقياس.</span>
+          <span>· أرقام الصنعة: مقاسات على ملفاتنا المشفّرة، وكود مكتبات مفتوحة المصدر اتقرا <span class="num">10 ديسمبر 2026</span>، ومعايير <span class="en">WCAG 2.1</span> و<span class="en">EBU R128</span>.</span>
+          <span>· قواعد العربي على الشاشة: طلعت من عيوب اتنشرت واتصلحت، <span class="num">6 ديسمبر 2026</span>.</span>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:26px;opacity:.7">آخر تحديث: 11 ديسمبر 2026 · كل الأرقام في الصفحة دي قابلة للنقاش، واللي مش متقاس مكتوب إنه مش متقاس.</p>
+  </div>
+</footer>
+<script>
+/* ---------------- data: ten films ---------------- */
+const FILMS=[
+ {r:1,t:'They Laughed. He Kept Going.',ch:'MindFrame',vph:'42.9K',dur:'43.7s',views:'5.04M',age:'6.7',date:'2026-12-04',
+  cut:'سبع قفزات قياس: 0.4، 9.2، 18.0–20.4، 23.6، 26.8، 32.0–32.4، 40.8 ثانية. المشاهد بتتغير كل 3.5–4 ثانية حسب وصف المصدر، والقياس نفسه بيقرا 8 مشاهد كل 5.5 ثانية.',
+  shape:'فصل دراسي عليه ليبلات من أول فريم ← سلسلة مشاهد كل واحدة بلافتة ← ضحك التانيين عليه في 25.2 ← حريقة ← سطر حكم واحد في 42.0. التحول هو الضحك.'},
+ {r:2,t:'The Best Revenge Is Success',ch:'Simply Animated',vph:'21.7K',dur:'42.8s',views:'21.66M',age:'10.7',date:'2026-11-30',
+  cut:'حوالي ست قطع واضحة، أقربها عند 7.6–9.6 و23.6–24.0 ثانية.',
+  shape:'رفض في أوضة مليانة زمايل ← فترة ألم بتتشاف مرتين على الجسم ← شهادة ← الدرس بيتقال كتعليمة شغل على بورد. التحول في 31.3.'},
+ {r:3,t:"Discipline Doesn't Negotiate",ch:'Simply Animated',vph:'20.6K',dur:'37.0s',views:'36.85M',age:'2.7',date:'2026-12-08',
+  cut:'مفيش قطع خالص. كاميرا واحدة بتطلع السلم 37 ثانية (متوسط تغيّر الفريم 11.7، ومفيش قفزة فوق 28 على مقياس 255).',
+  shape:'صعود واحد متصل، كل إغراء موضوع على درجة وليه ليبل، والصاعد مايقفش، وآخر فريم سلم فاضي ومضاء. الليبل هو اللي بيشرح، مفيش حاجة تانية.'},
+ {r:4,t:'365 Days on One Bar',ch:'MindFrame',vph:'19.5K',dur:'50.0s',views:'32.48M',age:'30.7',date:'2026-11-10',
+  cut:'أربع قفزات (0.4، 14.8، 23.6، 35.2) + كرتين عنوان في 25.0 و36.5. الباقي فريم ثابت والأشكال بتتحرك جواه.',
+  shape:'سكوربورد مايغيبش، عدّاد أيام بيقفز بقفزات مسمّاة، تلات قوى كل واحدة ليها رقم بيتحرك، وسؤال في الآخر. الكاميرا مابتتحركش 50 ثانية — أنضف رهان على الشاشة في المجموعة.'},
+ {r:5,t:'Who Escapes First?',ch:'Varkyn',vph:'11.7K',dur:'35.0s',views:'29.63M',age:'8.7',date:'2026-12-02',
+  cut:'مفيش قطع. لقطة سبليت-سكرين واحدة 35 ثانية (متوسط تغيّر 3.8، مفيش قفزة فوق 9.7).',
+  shape:'أربع بانلات متساوية، أربع قوى بليبلات، سؤال دايم في الهيدر، والإجابة بتتقال باللي فضل في زنزانته. السبليت هو الفورمات كله.'},
+ {r:6,t:'Fear vs Focus vs Anger',ch:'MindFrame',vph:'5.5K',dur:'26.1s',views:'3.83M',age:'17.7',date:'2026-11-23',
+  cut:'أربع قفزات عند 1.2، 8.4، 15.6، 22.8 ثانية.',
+  shape:'تلات بانلات وتلات عدّادات، سؤال في الهيدر من ثانية 5، الخسران بيتشاف بيفشل مرتين، وسؤال المرايا آخر سطر. 26 ثانية، أقصر فيلم في المجموعة.'},
+ {r:7,t:'Who Escapes From The Fire?',ch:'Varkyn',vph:'4.6K',dur:'48.5s',views:'9.13M',age:'6.7',date:'2026-12-04',
+  cut:'قفزتين بس عند 34.0 و35.2؛ الباقي متصل.',
+  shape:'أربع أوض مكدسة، حريقة واحدة، أربع ردود فعل مسمّاة، وليبل بيحكم على اللي فشل («لأ»، «استسلم»). 48 ثانية حريقة متصلة.'},
+ {r:8,t:'Seven sins stand in your way',ch:'Visual Mindset',vph:'4.4K',dur:'62.3s',views:'3.21M',age:'31.7',date:'2026-11-09',
+  cut:'مفيش قطع لحد الفريم الأخير (قفزة واحدة عند 62.0). لقطة متصلة 62 ثانية.',
+  shape:'شكل بيمشي تحت شجرة عريانة، الشجرة بتطلع فرع مع كل ذنب، ليبل الذنب كلمة واحدة + تعليمة كلمة واحدة، وآخر فريم الشجرة مليانة والتعليمة هي السطر الأخير. 14 ليبل في 62 ثانية، واحد كل 4.4 ثانية.'},
+ {r:9,t:'They Tried to Stop Him',ch:'MindFrame',vph:'2.1K',dur:'45.5s',views:'6.5M',age:'23',date:'2026-11-17',
+  cut:'قفزات عند 6.0–6.8، 8.4، 32.4–32.8، 39.2–40.0؛ أربع لخمس قطع قوية والباقي متصل.',
+  shape:'سؤال دايم في الهيدر من أول فريم، عقبة لكل مشهد بليبل كلمة واحدة (ضغط، تشتيت، طريق مختصر، شك، حياة)، العدّاء بياخد الضربة جسدياً، وآخر سطرين بيقسموا الرهان («الحياة تقدر تكسر رجليا / مش إرادتي»).'},
+ {r:10,t:'Falling Bridge',ch:'Varkyn',vph:'2.8K',dur:'35.6s',views:'4.03M',age:'9.7',date:'2026-12-01',
+  cut:'مفيش قطع لحد الآخر (قفزتين عند 30.0 و30.4).',
+  shape:'نفس ماكينة البانلات الأربعة عند Varkyn، والعقبة بس هي المتغيّر: زنزانة، حريقة، كوبري. الشبكة والليبلات وسؤال الهيدر ثابتين.'}
+];
+
+/* ---------------- data: pipeline ---------------- */
+const STAGES=[
+ {n:0,t:'المدخل',sk:'winning-short-analysis',g:'—',stop:'مفيش بوابة. المدخل قياس: القنوات اللي بنتابعها، والأرقام بتاريخها.'},
+ {n:1,t:'الفكرة',sk:'story-room + closa-episode-writing',g:'G0 · G1',stop:'لو الفكرة حكمة مش فعل بيع — يعني مفيش حد عايز حاجة وواقف في طريقه حاجة — مابتعديش. الفكرة تتكتب في جملة واحدة، وتتقري في أول ثانية.'},
+ {n:2,t:'السكريبت',sk:'screenplay',g:'G2',stop:'أي سطر محتاج وقت أكتر من اللي معاه على الشاشة. السطر اللي مايتقراش مرتين مش سطر.'},
+ {n:3,t:'الستوري بورد',sk:'storyboard',g:'G3',stop:'حدود الكادر: x من 60 لـ940، وy من 160 لـ1440. أي حاجة برّه مش هتتشاف على الموبايل.'},
+ {n:4,t:'الإخراج',sk:'directing',g:'G4',stop:'قسم من غير تعليمة. كل قسم لازم يبقى معروف هو بيعمل إيه قبل ما يترسم.'},
+ {n:5,t:'الأصول لكل قسم',sk:'cinematography · lighting · colour-script · costume-design · animation-physics',g:'G5',stop:'رقم قسم برّه المدى — عدسة مش من الجدول، نسبة إضاءة مش مسمّاة، سيلويت مش مقروء عند 60 بكسل.'},
+ {n:6,t:'المونتاج',sk:'editing',g:'G6 · G7S',stop:'قطع مالوش شغل، أو لقطة أقصر من 3.5 ثانية، أو دالة متكررة في الرندر (نفس الحركة بتحمل تلات لقطات).'},
+ {n:7,t:'الإيقاع',sk:'rhythm',g:'G7 · G7V',stop:'سطر مايتقراش مرتين، أو قطع أقرب من 15 فريم من أرضية اللقطة، أو خط أفقي برّه المساحة الآمنة.'},
+ {n:8,t:'الصوت',sk:'sound-design',g:'G8',stop:'موسيقى مستمرة تحت النص، أو صوت بيغطي الكلمة اللي المشاهد بيقراها.'},
+ {n:9,t:'البوابة',sk:'qa-review + hook',g:'G9 · G10 · G11',stop:'H4: متوسط الانتقال أعلى من 0.4%، وأكتر من انتقالين ميتين في أول 15 فريم. الهوك بيتقاس على الملف المشفّر.'},
+ {n:10,t:'التغليف',sk:'packaging + virality',g:'G12',stop:'العنوان ما بيوضحش الوعد اللي الكادر بيعد بيه، أو الغلاف مش فريم من الفيلم نفسه.'},
+ {n:11,t:'النشر',sk:'marketing-distribution',g:'G13',stop:'حساب غلط، أو إقرار استخدام أدوات ناقص، أو لينك مكسور. أي واحدة منهم بتمنع النشر.'},
+ {n:12,t:'أول ساعة',sk:'virality + marketing-distribution',g:'G14',stop:'البيانات مش كفاية للحكم — مش بنغيّر حاجة على رقم مش واضح.'},
+ {n:13,t:'التعلّم',sk:'حلقة التحسين',g:'G15',stop:'الرقم اللي اتحرك مش مسمّى. «الفيديو أحسن» مش رقم؛ «الشخصية 3.1 ستوب فوق الخلفية» رقم.'}
+];
+</script>
+<script>
+/* ---------------- data: defect gate runner ---------------- */
+const DEFECTS=[
+ {id:'d1',t:'موسيقى مستمرة تحت النص',g:'G8',stage:'الصوت',why:'الصوت بيتقفل بعد الصورة، والموسيقى المستمرة بتغطي الكلمة اللي المشاهد بيقراها. القاعدة عندنا: مفيش موسيقى، تصميم صوت بس.'},
+ {id:'d2',t:'سطر على الشاشة نص ثانية',g:'G7',stage:'الإيقاع',why:'السطر لازم يقف وقت كفاية يتقرا مرتين، وبعده سكون ثانية. نص ثانية مش قراءة، ده وميض.'},
+ {id:'d3',t:'لقطة 2.2 ثانية',g:'G6 · G7S',stage:'المونتاج',why:'أرضية اللقطة 3.5 ثانية، والمتوسط 5.5. اللي أقصر من كده بيتقرا فلاش أو غلطة، إلا لو كان تأثير مقصود.'},
+ {id:'d4',t:'نفس الحركة بتحمل تلات لقطات',g:'G7S',stage:'المونتاج',why:'التقنية بتاخد دور البطولة مرة واحدة في الفيلم. لو نفس الحركة شايلة تلات لقطات، مابقاش قرار.'},
+ {id:'d5',t:'الشكل أغمق من الخلفية بستوب واحد',g:'G5',stage:'الأصول',why:'الشكل لازم يبقى 3 ستوب فوق الخلفية على الأقل. ستوب واحد = بقعة عند 60 بكسل.'},
+ {id:'d6',t:'خط أفقي برّه المساحة الآمنة',g:'G7V',stage:'الإيقاع',why:'المساحة الآمنة أرقام كلوسا على 1920×1080 مش أرقام يوتيوب — والنص اللي تحت الأزرار نص محدش بيقراه.'},
+ {id:'d7',t:'آخر سطر «اشترك وفعلّ الجرس»',g:'G1',stage:'الفكرة',why:'آخر ثانيتين للمشاهد مش للبراند. سؤال المرايا بيقفل الفيلم، والاشتراك بيعلن إنه خلص فالسحب بيبدأ.'},
+ {id:'d8',t:'الهوك فيه تلات انتقالات ميتة',g:'G10 · G11',stage:'البوابة',why:'الهوك 14 انتقال من أول 15 فريم، وأقصى انتقالين ميتين. التالت بيكسر الشرط، والفيلم بيرجع يتعمل مش يتصلّح.'},
+ {id:'d9',t:'العنوان بيوعد بمسابقة والكادر مش بيوريها',g:'G12',stage:'التغليف',why:'العنوان ممكن يكون حكمة أو مسابقة، لكن اللي في الكادر لازم يفضل مسابقة. الوعد اللي الكادر مش قادر يوفيه = سحب.'},
+ {id:'d10',t:'رقم في المنشور غلط',g:'G13',stage:'النشر',why:'حساب غلط أو لينك مكسور أو إقرار أدوات ناقص. النشر بيتوقف، مش بيتصلّح بعد النشر.'}
+];
+
+/* ---------------- data: rules ---------------- */
+const RULES=[
+ {id:'S1',d:'القصة',t:'الفكرة تتكتب في جملة من أربع أجزاء: مين، عايز إيه، إيه اللي واقف في طريقه، ولو فشل بيتكلف إيه. جزء ناقص = موضوع، مش فكرة.'},
+ {id:'S2',d:'القصة',t:'السؤال الدرامي بيتفتح في أول 1–2 ثانية ويتقفل في آخر ثانيتين، ومفيش حاجة بتحله قبل كده.'},
+ {id:'S3',d:'القصة',t:'كل محاولة بتكلف أكتر من اللي قبلها: وقت، وبعدين حاجة كان عايزها، وبعدين حاجة كانت معاه. محاولتين بنفس التكلفة = اشيل واحدة.'},
+ {id:'S4',d:'القصة',t:'8 كلمات أو أقل في السطر، وسطر واحد لفكرة واحدة، ومفيش سطر بيشرح اللي الصورة بتقوله.'},
+ {id:'S5',d:'القصة',t:'بعد السطر المهم سكون ثانية على الأقل قبل القطع، وأطول سكون للحاجة اللي عايزها تفضل في الذاكرة.'},
+ {id:'S6',d:'القصة',t:'آخر سطر بيقفل الحكم وبيسأل سؤال المرايا. مفيش اشتراك، مفيش لينك، مفيش كارت براند.'},
+ {id:'S7',d:'القصة',t:'الرقم أو العدّاد ظاهر في الفريم الأول، قبل أول كلمة نص.'},
+ {id:'S8',d:'القصة',t:'الليبل جنب الشخص اللي شايله، طول بيته. مش كومة أربع كلمات في الكورنر وشخص واحد بيشتغل.'},
+ {id:'S9',d:'القصة',t:'الخصم بيوصل واحد واحد: دخلة واسم ولون لكل واحد، ومفيش خصمين بيدخلوا في نفس اللقطة.'},
+ {id:'S10',d:'القصة',t:'الفكرة مكتوبة بالكلمات في أول ثانية، وكل مشهد عليه ليبل قصير، ومفيش حاجة متسابة للاستنتاج بالغلط.'},
+ {id:'C1',d:'الكاميرا',t:'عدسة واحدة لكل مشهد، مكتوبة بالرقم في لستة اللقطات.'},
+ {id:'C2',d:'الكاميرا',t:'الغالق نص الفريم: 1/60 عند 30 فريم، 1/48 عند 24. الغالق الكامل بيلطّخ، والربع بيعمل ستروب.'},
+ {id:'C3',d:'الكاميرا',t:'هيدروم 5–10% من ارتفاع الكادر، والعين على التلت العلوي.'},
+ {id:'C4',d:'الكاميرا',t:'مفيش نص ولا حركة مهمة جوه 15% يمين الشاشة (عمود الأيقونات) ولا 20% تحت (الكابشن والتقدم).'},
+ {id:'C5',d:'الكاميرا',t:'السيلويت بيقرا والشكل مليان أسود عند 60 بكسل. لو مش عارف مين ده، الكادر غلط.'},
+ {id:'C6',d:'الكاميرا',t:'اتجاه الشاشة ثابت بين اللقطات، والعبور على الخط بيتغطى بلقطة محايدة أو إنسيرت.'},
+ {id:'C7',d:'الكاميرا',t:'أي حركة كاميرا ليها سبب، ومحدودة، وبتخلص. مفيش دريف عشان الكادر يبان حي.'},
+ {id:'L1',d:'الإضاءة',t:'نسبة المفتاح للفيل مكتوبة لكل بيت بالستوب: 2:1 ناعم، 4:1 درامي، 8:1 نوار، 16:1 سيلويت.'},
+ {id:'L2',d:'الإضاءة',t:'محايد واحد للفيلم كله، وكل مصدر دافي أو بارد بالنسبة له. محايدين متخلطين (5000 و6000) بيتقروا غلطة.'},
+ {id:'L3',d:'الإضاءة',t:'أي لمبة في الكادر بتدي لونها هي. لمبة 2700 كلفن وبتقذف 6500 هي أشهر غلطة في الشغل ده.'},
+ {id:'L4',d:'الإضاءة',t:'ريم أو باك 1–2 ستوب فوق المفتاح على حرف السيلويت — ده اللي بيفصل الشكل الغامق عن خلفية غامقة.'},
+ {id:'L5',d:'الإضاءة',t:'الشكل 3 ستوب فوق الخلفية على الأقل (نسبة 8:1)، وإلا بيختفي عند 60 بكسل.'},
+ {id:'L6',d:'الإضاءة',t:'النص بتباين 4.5:1 على الأقل للجسم، و3:1 للنص الكبير. ده معيار WCAG AA، مش عرف.'},
+ {id:'K1',d:'اللون',t:'60/30/10 متقاس على الفريم: 60 أساسي، 30 ثانوي، 10 تمييز. التمييز اللي عدّى 10% مابقاش تمييز.'},
+ {id:'K2',d:'اللون',t:'لون تمييز واحد لكل قوة، ثابت طول الفيلم. تلات ألوان مشبعة كتير على الفيلم كله.'},
+ {id:'K3',d:'اللون',t:'الفايز بيحتفظ بآخر لون مشبع في آخر فريم — الجملة دي بتعمل شغل حكائي أكتر من أي سطر.'},
+ {id:'K4',d:'اللون',t:'70% من الكادر في نطاق سطوع واحد (غامق أو متوسط أو فاتح)، والشكل ستوبين فوق الخلفية في القيمة.'},
+ {id:'K5',d:'اللون',t:'قوس لوني واحد لكل فيلم، وبيلف عند نقطة التحول: دافي ← بارد، أو بارد ← دافي، أو انهيار تشبع.'},
+ {id:'K6',d:'اللون',t:'لافتة 16–235 في الملف المشفّر (BT.709). التمييز المكلوب بقعة لون مالهاش شكل، والفحص على الملف مش على الكانفس.'},
+ {id:'W1',d:'الزي',t:'السيلويت بيتعرف عند 60 بكسل وهو مليان أسود. التفصيل جوه الحدود مش موجود على الموبايل.'},
+ {id:'W2',d:'الزي',t:'ستوبين على الأقل بين الزي والخلفية، وستوب بين شخصين في نفس الكادر. اللون لوحده مش فاصل عند مقاس الغلاف.'},
+ {id:'W3',d:'الزي',t:'تلات ألوان كتير للزي، ولون التمييز ثابت من فيلم لفيلم — ده اللي بيخلي الكاست كاست.'},
+ {id:'W4',d:'الزي',t:'شيت ثبات لكل شخصية: السيلويت، النسب، الألوان، القطع، الوضعيات، ومصدر مكتوب لأي تفصيل تاريخي.'},
+ {id:'M1',d:'الحركة',t:'ارتفاع القفزة مطابق لزمن الطيران: h = g t² / 8. نص ثانية = 30.7 سنتيمتر، ومفيش طيران أطول من كده.'},
+ {id:'M2',d:'الحركة',t:'التجهيز 3–6 فريمات رجوع لورا قبل أي انتقال كبير. أكتر حركة ناقصة في الشغل.'},
+ {id:'M3',d:'الحركة',t:'فريم الاصطدام هو فريم أقصى تشويه، والتأثير 1–2 فريم بس.'},
+ {id:'M4',d:'الحركة',t:'السكواتش بيحفظ المساحة: الطول × k والعرض × 1/√k. اللي بيغيّر المساحة بيتقرأ باج في السكيل.'},
+ {id:'M5',d:'الحركة',t:'الإمساك بيفضل لحد لحظة الإفلات، والإيد ماتتطوّلش عشان توصل — حرّك الحاجة أو حرّك الشخص.'},
+ {id:'M6',d:'الحركة',t:'اللقطة مابتخلصش لما الأطراف تتحرك، بتخلص لما حالة الكادر تتغيّر: حاجة وصلت، اتكسرت، اتقفلت، امتلت، فضيت.'},
+ {id:'E1',d:'المونتاج',t:'مفيش لقطة أقل من 3.5 ثانية، والمتوسط 4–6. فيلم 40 ثانية = 6–8 لقطات، مش 20.'},
+ {id:'E2',d:'المونتاج',t:'القطع جوه الحركة أو على صوت، مش قبلها ولا بعدها.'},
+ {id:'E3',d:'المونتاج',t:'الصوت بيسبق الصورة 2–6 فريمات عند القطع. فريمين تقديم أرخص تحسين متاح.'},
+ {id:'E4',d:'المونتاج',t:'سكون ثانية على الأقل بعد كل سطر مهم، وأطول سكون للحاجة اللي عايزها تفضل.'},
+ {id:'E5',d:'المونتاج',t:'أكثف لقطة تبقى التانية أو التالتة من الآخر، والذروة للباي-أوف. وكروت تنفس 1.8 ثانية، من 2 لـ4 في الفيلم.'},
+ {id:'E6',d:'المونتاج',t:'أي تغيير في ترتيب أو مدة اللقطات = إعادة تثبيت جدول الصوت كله، وإعادة فحص كل سكون وقوس الطاقة.'},
+ {id:'A1',d:'الصوت',t:'جهارة متكاملة عند −14 LUFS، والذروة −1 dBTP أو أقل. يوتيوب بينزّل بس، عمره ما بيرفع.'},
+ {id:'A2',d:'الصوت',t:'أعلى حدث في الفيلم هو التويست، وبيفرق 4 ديسيبل على الأقل عن اللي بعده.'},
+ {id:'A3',d:'الصوت',t:'مفيش عنصر تاني في حدود 3 ديسيبل من الذروة. لو في، يبقى في اتنين بيتخانقوا على اللي بيسمع.'},
+ {id:'A4',d:'الصوت',t:'تأخير المخرج متقاس على المشفّر (حوالي 1.28 فريم عند 30) وبيتعوّض مرة واحدة في المعادلة، مش في كل لقطة.'},
+ {id:'A5',d:'الصوت',t:'كل صوت تابع لحاجة بتتشاف أو للأوضة، والفولي مقصوص على طول الحركة بالظبط.'},
+ {id:'A6',d:'الصوت',t:'السكوت المصمم تحت −60 ديسيبل، بمدخل ومخرج، وقبل السطر اللي لازم يقع.'},
+ {id:'T1',d:'العربي',t:'كلمتين لتلاتة في سطر الكابشن، مش أربعة. أربع كلمات بتجبر التصغير لحد 50 بكسل.'},
+ {id:'T2',d:'العربي',t:'خط نسخ عريض للكابشن، والسانس ممنوع — الحروف اللي بتفرقها نقطة بتبقى متشابهة.'},
+ {id:'T3',d:'العربي',t:'كل كابشن 60 بكسل فوق y=1248 على الأقل، والنطاق 997–1146 مع سكرم خفيف لو التحت فاتح.'},
+ {id:'T4',d:'العربي',t:'العربي بيتأكد بقراءة الفريم من الـ mp4 المشفّر، ومكونات النقط بتتعد — مش من معاينة PNG.'},
+ {id:'Q1',d:'البوابة',t:'اللي بيراجع مش اللي عمل الشغل. فيلم راجعه صاحبه مااتراجعش.'},
+ {id:'Q2',d:'البوابة',t:'النجاح التقني مش قبول: إنكود ناجح ومواصفات سليمة مش معناها إن الفيلم بيشتغل.'},
+ {id:'Q3',d:'البوابة',t:'كل بند بيتكتب: عدّى، أو فشل (لقطة وفريم)، أو ماتأكدش. مفيش حكم عام بدون قايمة.'},
+ {id:'Q4',d:'البوابة',t:'الملف هو اللي بيتقيم: المدة والدقة والفريمات والكوديك والجهارة بتتقرا من الملف وتتقارن بالوعد.'},
+ {id:'Q5',d:'البوابة',t:'الهوك: 14 انتقال من أول 15 فريم، والفريم صفر مش قراءة لوحده، والانتقال ميت لو أقل من 0.1% عند فرق رمادي أكبر من 10.'},
+ {id:'P1',d:'المسار',t:'مفيش رقم نسخة قبل فرق الفريمات عند كل قطع: 5 قطع، كل واحد 15 فريم أو أكتر من أرضية اللقطة، والسطور الختامية لوحدها.'},
+ {id:'P2',d:'المسار',t:'المهارة اللي ماتقاستش بتتكتب «ماتقاستش» بسبب، مش فاضية. والفيلم اللي بعده لازم يشتغل جوه السجل.'},
+ {id:'P3',d:'المسار',t:'كل فيلم بيسيب ملف JSON فيه كل بوابة عدّت أو فشلت أو ماتشغلتش — ومنه بيطلع تقرير بالبوابة اللي عمرها ما رفضت فيلم.'},
+ {id:'P4',d:'المسار',t:'العنوان ما يوعدش بمسابقة الكادر مش بيوريها، والغلاف فريم من الفيلم نفسه مش بوستر جديد.'},
+ {id:'P5',d:'المسار',t:'كل رقم أداء مكتوب بتاريخه ومصدره ونوعه: متقرأ من صفحة، أو متشاف في فريم، أو مفترض. التلاتة بيتكتبوا مختلفين.'}
+];
+</script>
+<script>
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- reveal + nav + progress ---------- */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+$$('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>{$$('.reveal:not(.in)').forEach(el=>el.classList.add('in'));},2600);
+
+const navLinks=$$('#nav a');
+const secs=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+const navIo=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+  }});
+},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>navIo.observe(s));
+
+const bar=$('#progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  bar.style.width=(p*100).toFixed(2)+'%';
+},{passive:true});
+
+/* ---------- hero counters ---------- */
+function countTo(el,to,dur){
+  if(reduce||to>1000){el.textContent=to;return;}
+  const t0=performance.now();
+  (function step(t){
+    const k=Math.min(1,(t-t0)/dur);
+    el.textContent=Math.round(to*(1-Math.pow(1-k,3)));
+    if(k<1)requestAnimationFrame(step);
+  })(t0);
+}
+$('#statStages').textContent=STAGES.filter(s=>s.n>0).length;
+$('#statGates').textContent='18';
+$('#statFilms').textContent=FILMS.length;
+$('#statRules').textContent=RULES.length;
+const statPairs=[['#statStages',STAGES.filter(s=>s.n>0).length],['#statGates',18],['#statFilms',FILMS.length],['#statRules',RULES.length]];
+if(!reduce&&'IntersectionObserver' in window){
+  const sIo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){statPairs.forEach(p=>countTo($(p[0]),p[1],1000));sIo.disconnect();}});},{threshold:.4});
+  sIo.observe(document.querySelector('.stats'));
+}
+
+/* ---------- films table ---------- */
+const rows=$('#filmRows'), detail=$('#filmDetail');
+rows.innerHTML=FILMS.map(f=>`<tr data-r="${f.r}"><td class="n">${f.r}</td><td><span class="en" style="font-weight:600">${f.t}</span><div class="small muted" style="font-size:.72rem"><span class="en">${f.ch}</span> · ${f.views} · ${f.age} يوم</div></td><td class="n">${f.vph}</td><td class="n">${f.dur}</td></tr>`).join('');
+function showFilm(r){
+  const f=FILMS.find(x=>x.r===r);
+  $$('#filmRows tr').forEach(tr=>tr.classList.toggle('sel',+tr.dataset.r===r));
+  detail.innerHTML=`<div class="demo-head"><div class="demo-title">#${f.r} · <span class="en">${f.ch}</span></div><div class="chips"><span class="chip" aria-pressed="true">${f.vph} VPH</span><span class="chip">${f.dur}</span><span class="chip">${f.date}</span></div></div>
+  <h4 style="margin-bottom:6px"><span class="en">${f.t}</span></h4>
+  <p class="small muted" style="margin-top:8px"><b class="gold">التقطيع:</b> ${f.cut}</p>
+  <p class="small muted" style="margin-top:10px"><b class="cyan">الهيكل:</b> ${f.shape}</p>`;
+}
+rows.addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)showFilm(+tr.dataset.r);});
+showFilm(1);
+
+/* ---------- pipeline ---------- */
+const pipe=$('#pipe'), pDetail=$('#gateDetail');
+pipe.innerHTML=STAGES.map(s=>`<button class="pipe-row" data-n="${s.n}">
+  <span class="n">${String(s.n).padStart(2,'0')}</span>
+  <span class="t">${s.t}<small>${s.sk}</small></span>
+  <span class="gate-tag ${s.g==='—'?'none':''}">${s.g}</span></button>`).join('');
+function showStage(n){
+  const s=STAGES.find(x=>x.n===n);
+  $$('.pipe-row').forEach(r=>r.classList.toggle('on',+r.dataset.n===n));
+  pDetail.innerHTML=`<div class="demo-head"><div class="demo-title">المرحلة ${String(s.n).padStart(2,'0')}</div><span class="gate-tag ${s.g==='—'?'none':''}">${s.g}</span></div>
+    <h4>${s.t}</h4>
+    <p class="small muted" style="margin-top:8px"><b class="gold">المهارة:</b> <span class="en">${s.sk}</span></p>
+    <div class="verdict ${s.g==='—'?'':'fail'}" style="margin-top:14px"><b>${s.g==='—'?'المدخل':'بتوقف لما'}:</b> ${s.stop}</div>`;
+}
+pipe.addEventListener('click',e=>{const b=e.target.closest('.pipe-row');if(b)showStage(+b.dataset.n);});
+showStage(1);
+
+/* ---------- gate runner ---------- */
+const chipsBox=$('#defects'), gRes=$('#gateResults');
+const picked=new Set(['d2','d7']);
+function renderChips(){
+  chipsBox.innerHTML=DEFECTS.map(d=>`<button class="chip" data-d="${d.id}" aria-pressed="${picked.has(d.id)}">${d.t}</button>`).join('');
+}
+renderChips();
+chipsBox.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  const id=b.dataset.d;
+  if(picked.has(id))picked.delete(id); else picked.add(id);
+  b.setAttribute('aria-pressed',picked.has(id));
+  if(gRes.children.length)runGates();
+});
+const order=['G0','G1','G2','G3','G4','G5','G6','G7S','G7','G7V','G8','G9','G10','G11','G12','G13','G14','G15'];
+function gateRank(g){const first=g.split('·')[0].trim();return order.indexOf(first);}
+function runGates(){
+  const list=DEFECTS.filter(d=>picked.has(d.id)).sort((a,b)=>gateRank(a.g)-gateRank(b.g));
+  if(!list.length){gRes.innerHTML='<div class="verdict warn">اختار عيب واحد على الأقل من فوق.</div>';return;}
+  const first=list[0];
+  gRes.innerHTML=`<div class="verdict fail" style="margin-bottom:6px"><b>الفيلم اتعطّل عند ${first.g} · ${first.stage}.</b> أول بوابة بتقرا العيب ده هي اللي بتمسكه، والباقي بيمسك عيوب تانية لوحده.</div>`+
+    list.map((d,i)=>`<div class="verdict ${i===0?'fail':'warn'}" style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start">
+      <span class="gate-tag">${d.g}</span><div><b>${d.t}</b><div class="small muted" style="margin-top:4px">${d.why}</div></div></div>`).join('');
+}
+$('#gateRun').addEventListener('click',runGates);
+runGates();
+
+/* ---------- rules ---------- */
+const deps=['الكل',...Array.from(new Set(RULES.map(r=>r.d)))];
+const chipBox=$('#ruleChips'), listBox=$('#ruleList'), search=$('#ruleSearch');
+let curDep='الكل', q='';
+chipBox.innerHTML=deps.map(d=>`<button class="chip" data-dep="${d}" aria-pressed="${d===curDep}">${d}</button>`).join('');
+function renderRules(){
+  const qq=q.trim().toLowerCase();
+  const shown=RULES.filter(r=>(curDep==='الكل'||r.d===curDep)&&(!qq||r.t.toLowerCase().includes(qq)||r.id.toLowerCase().includes(qq)));
+  listBox.innerHTML=shown.map(r=>`<div class="rule"><div class="id">${r.id}</div><div><p>${r.t}</p><span class="dep">${r.d}</span></div></div>`).join('')
+    ||'<div class="verdict warn">مفيش قاعدة بالكلمة دي.</div>';
+  $('#ruleCount').textContent=`${shown.length} من ${RULES.length} قاعدة · ${curDep==='الكل'?'كل الأقسام':curDep}`;
+}
+chipBox.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;curDep=b.dataset.d;
+  $$('#ruleChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderRules();});
+search.addEventListener('input',e=>{q=e.target.value;renderRules();});
+renderRules();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= gate simulator ================= */
+(function(){
+  const cv=$('#gateCanvas'); if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const modes={amateur:{p:[.54,.34,.14]},elite:{p:[.80,.62,.38]}};
+  let mode='amateur', dots=[], W=0, H=240, dead=[0,0,0], last=0, raf=null, visible=false, spawnAcc=0;
+  const gates=()=>[W*0.70,W*0.46,W*0.22];
+  const names=['بذرة','توسّع','فيروسي'];
+  function size(){
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    W=cv.clientWidth||600;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function mk(x){return {x:x,y:34+Math.random()*(H-92),v:0.5+Math.random()*0.6,g:0,dead:0};}
+  function seed(){
+    dots=[];dead=[0,0,0];
+    for(let i=0;i<46;i++){dots.push(mk(W*(0.05+Math.random()*0.95)));}
+  }
+  function frame(t){
+    if(!visible){raf=null;return;}
+    const dt=Math.min(42,t-last||16); last=t;
+    ctx.clearRect(0,0,W,H);
+    const gx=gates();
+    gx.forEach((x,i)=>{
+      ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;
+      ctx.setLineDash([4,5]);
+      ctx.beginPath();ctx.moveTo(x,26);ctx.lineTo(x,H-14);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign='center';
+      ctx.fillStyle='rgba(245,185,66,.85)';ctx.font='700 11px system-ui,sans-serif';
+      ctx.fillText(names[i],x,18);
+      ctx.fillStyle='rgba(255,59,92,.75)';ctx.font='700 10px ui-monospace,monospace';
+      ctx.fillText(String(dead[i]),x,H-2);
+    });
+    spawnAcc+=dt;
+    if(spawnAcc>90){spawnAcc=0;dots.push(mk(W+6));}
+    const p=modes[mode].p;
+    dots.forEach(d=>{
+      if(d.dead>0){d.dead+=dt/420;return;}
+      d.x-=d.v*dt*0.20;
+      if(d.g<3 && d.x<=gx[d.g]){
+        if(Math.random()>p[d.g]){d.dead=0.02;dead[d.g]++;}
+        else d.g++;
+      }
+      if(d.x<-8)d.g=9;
+    });
+    dots=dots.filter(d=>!(d.dead>=1)&&d.g<9);
+    dots.forEach(d=>{
+      const a=d.dead>0?Math.max(0,1-d.dead):1;
+      ctx.beginPath();ctx.arc(d.x,d.y,3.4,0,6.283);
+      ctx.fillStyle=mode==='elite'?`rgba(245,185,66,${a})`:`rgba(58,214,232,${a})`;
+      ctx.fill();
+    });
+    raf=requestAnimationFrame(frame);
+  }
+  function stats(){
+    const p=modes[mode].p, share=p[0]*p[1]*p[2];
+    $('#gStayed').textContent=Math.round(p[0]*100)+'%';
+    $('#gEngaged').textContent=(share*100).toFixed(1)+'%';
+    $('#gReach').textContent=(share*15.5).toFixed(1)+'M';
+    $('#gStage').textContent='1';
+  }
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;
+    if(visible&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}});},{threshold:.05});
+  io.observe(cv);
+  addEventListener('resize',()=>{size();},{passive:true});
+  document.querySelectorAll('[data-gate-mode]').forEach(b=>b.addEventListener('click',()=>{
+    mode=b.dataset.gateMode;
+    document.querySelectorAll('[data-gate-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    seed();stats();
+  }));
+  size();seed();stats();
+})();
+
+/* ================= hook clock ================= */
+(function(){
+  const bar=$('#hookBar'), clock=$('#hookClock'), pct=$('#hookPct'), verdict=$('#hookVerdict'), cap=$('#phCap');
+  let raf=null;
+  const modes={
+    am:{freeze:'31%',txt:'أهلاً يا جماعة، النهاردة هنتكلم عن حاجة مهمة…',cls:'fail',msg:'<b>سحبوا.</b> الفيديو فتح على ترحيب وشرح، والكلمة اللي تستاهل ماجاتش في أول 1.5 ثانية. نسبة التثبيت 31% — الفيديو بيتوقف عند البوابة الأولى.'},
+    el:{freeze:'84%',txt:'وقع من ١٠ آلاف قدم من غير برشوت — وعاش.',cls:'pass',msg:'<b>ثبتوا.</b> تغيير بصري في الفريم الأول، وجملة مفتوحة في نصها فجوة: إزاي عاش؟ نسبة التثبيت 84% — الفيديو بيعدّي البوابة الأولى.'}
+  };
+  function run(k){
+    cancelAnimationFrame(raf);
+    const m=modes[k], t0=performance.now(), D=1500;
+    cap.textContent=m.txt;
+    verdict.className='verdict'; verdict.innerHTML='بيتشغّل…';
+    pct.textContent='—';
+    (function step(t){
+      const p=Math.min(1,(t-t0)/D);
+      clock.textContent=(p*1.5).toFixed(2)+'s';
+      bar.style.width=(p*100)+'%';
+      if(p<1){raf=requestAnimationFrame(step);}
+      else{pct.textContent=m.freeze;verdict.className='verdict '+m.cls;verdict.innerHTML=m.msg;}
+    })(t0);
+  }
+  $('#hookAm').addEventListener('click',()=>run('am'));
+  $('#hookEl').addEventListener('click',()=>run('el'));
+  $('#hookSafe').addEventListener('click',e=>{
+    const on=e.currentTarget.getAttribute('aria-pressed')!=='true';
+    e.currentTarget.setAttribute('aria-pressed',on);
+    $('#safeZone').classList.toggle('on',on);
+  });
+})();
+
+/* ================= retention ================= */
+(function(){
+  const svg=$('#retSvg'); if(!svg)return;
+  const W=900,H=240,MAXT=35;
+  const X=t=>t/MAXT*W, Y=p=>H-12-(p/110)*(H-32);
+  const am=[[0,100],[2,86],[5,74],[8,64],[12,56],[16,50],[20,44],[24,38],[28,34],[33,29],[35,27]];
+  const el=[[0,100],[2,92],[5,88],[7,96],[10,90],[13,86],[15,95],[18,90],[21,87],[24,97],[27,93],[30,88],[33,104],[35,101]];
+  const path=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  $('#retAmPath').setAttribute('d',path(am));
+  $('#retElPath').setAttribute('d',path(el));
+  $('#retElFill').setAttribute('d',path(el)+` L ${W} ${H} L 0 ${H} Z`);
+  let g='';
+  for(let i=0;i<=7;i++){const t=i*5;g+=`<line x1="${X(t)}" y1="0" x2="${X(t)}" y2="${H}" stroke="rgba(255,255,255,.06)"/><text x="${X(t)+5}" y="${H-1}" fill="rgba(152,161,182,.5)" font-size="9" font-family="monospace">${t}s</text>`;}
+  $('#retGrid').innerHTML=g;
+  const marks=[[0,'هوك'],[7,'بوش'],[15,'لكن'],[24,'تبديل'],[33,'لوب']];
+  $('#retMarks').innerHTML=marks.map(m=>`<line x1="${X(m[0])}" y1="20" x2="${X(m[0])}" y2="${H-18}" stroke="rgba(245,185,66,.25)" stroke-dasharray="3 4"/><text x="${X(m[0])+5}" y="18" fill="rgba(245,185,66,.8)" font-size="9" font-family="monospace">${m[1]}</text>`).join('');
+  const ph=$('#retPlayhead');
+  let raf=null,playing=false;
+  const interp=(a,t)=>{for(let i=1;i<a.length;i++){if(t<=a[i][0]){const t0=a[i-1][0],p0=a[i-1][1],t1=a[i][0],p1=a[i][1];return p0+(p1-p0)*((t-t0)/(t1-t0||1));}}return a[a.length-1][1];};
+  const apv=Math.round(el.reduce((s,p)=>s+p[1],0)/el.length);
+  function set(t){
+    ph.setAttribute('x1',X(t));ph.setAttribute('x2',X(t));ph.setAttribute('opacity','.85');
+    $('#retTime').textContent=t.toFixed(1)+'s';
+    $('#retAm').textContent=Math.round(interp(am,t))+'%';
+    $('#retEl').textContent=Math.round(interp(el,t))+'%';
+    $('#retApv').textContent=apv+'%';
+  }
+  function play(){
+    if(playing)return; playing=true;
+    const D=reduce?1:7000, t0=performance.now();
+    (function step(t){
+      const k=Math.min(1,(t-t0)/D);
+      set(k*MAXT);
+      if(k<1)raf=requestAnimationFrame(step); else playing=false;
+    })(performance.now());
+  }
+  $('#retPlay').addEventListener('click',play);
+  $('#retReset').addEventListener('click',()=>{playing=false;cancelAnimationFrame(raf);set(0);});
+  set(0);
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){play();io.disconnect();}});},{threshold:.35});
+  io.observe(svg);
+})();
+
+/* ================= heatmap ================= */
+(function(){
+  const box=$('#heat'); if(!box)return;
+  const h=[.12,.08,.06,.05,.05,.08,.18,.34,.52,.62,.66,.64,.58,.52,.56,.68,.82,1,.88,.72,.60,.46,.30,.18];
+  box.innerHTML=h.map((v,i)=>`<i style="--h:${Math.round(v*100)}%" data-h="${i}" class="${i===18?'peak':''}"></i>`).join('');
+  function mark(hour){
+    Array.from(box.children).forEach((b,i)=>b.classList.toggle('post',i===hour));
+    $('#heatV').textContent=Math.round(h[hour]*100)+'% من القمة';
+    $('#heatT').textContent=String(hour).padStart(2,'0')+':00';
+    $('#postBad').setAttribute('aria-pressed',hour===3);
+    $('#postGood').setAttribute('aria-pressed',hour===16);
+  }
+  $('#postBad').addEventListener('click',()=>mark(3));
+  $('#postGood').addEventListener('click',()=>mark(16));
+  mark(16);
+})();
+
+/* ================= packaging ================= */
+(function(){
+  const a=$('#pkgA'), b=$('#pkgB'), crop=$('#pkgCropLine');
+  if(!a)return;
+  $('#pkgFeed').addEventListener('click',()=>{
+    a.classList.remove('dim'); b.classList.add('dim');
+    $('#pkgFeed').setAttribute('aria-pressed','true'); $('#pkgGrid').setAttribute('aria-pressed','false');
+    crop.style.opacity='0';
+  });
+  $('#pkgGrid').addEventListener('click',()=>{
+    b.classList.remove('dim'); a.classList.add('dim');
+    $('#pkgGrid').setAttribute('aria-pressed','true'); $('#pkgFeed').setAttribute('aria-pressed','false');
+    crop.style.opacity='0';
+  });
+  $('#pkgCrop').addEventListener('click',e=>{
+    const on=e.currentTarget.getAttribute('aria-pressed')!=='true';
+    e.currentTarget.setAttribute('aria-pressed',on);
+    crop.style.opacity=on?'1':'0';
+  });
+})();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= shape stage ================= */
+(function(){
+  const g=$('#shapeStage'), hdr=$('#shapeHeader'); if(!g)return;
+  const names=['مثابرة','تشتيت','خوف','غضب'];
+  const cols=['#3ad6e8','#a78bfa','#f5b942','#ff3b5c'];
+  let variant='panel', step=0, timer=null;
+  function fig(x,y,c,op){
+    return `<g opacity="${op}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round">
+      <circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="none"/>
+      <path d="M${x} ${y+7} V${y+26} M${x} ${y+13} L${x-9} ${y+20} M${x} ${y+13} L${x+9} ${y+20} M${x} ${y+26} L${x-7} ${y+41} M${x} ${y+26} L${x+7} ${y+41}"/></g>`;
+  }
+  function panelView(){
+    let s='';
+    for(let i=0;i<4;i++){
+      const y=46+i*70;
+      s+=`<g class="shape-panel" id="sp${i}">
+        <rect x="18" y="${y}" width="584" height="60" rx="10" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.09)"/>
+        <rect x="18" y="${y}" width="4" height="60" rx="2" fill="${cols[i]}"/>
+        <text class="shape-lbl" x="586" y="${y+27}" text-anchor="end" fill="${cols[i]}">${names[i]}</text>
+        <text class="shape-cnt" x="586" y="${y+46}" text-anchor="end" fill="rgba(152,161,182,.85)" id="sc${i}">0</text>
+        ${fig(150,y+30,cols[i],1)}
+        <text class="shape-x" x="250" y="${y+36}" id="sx${i}">لأ</text>
+      </g>`;
+    }
+    g.innerHTML=s;
+  }
+  function laneView(){
+    let s='<rect x="18" y="46" width="584" height="250" rx="10" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/>';
+    const labs=['تشتيت','خوف','وقت','تعب'];
+    for(let i=0;i<4;i++){
+      const y=230-i*44;
+      s+=`<line x1="${60+i*20}" y1="${y}" x2="${560-i*20}" y2="${y}" stroke="rgba(255,255,255,.16)" stroke-width="6" stroke-linecap="round"/>`;
+      s+=`<text class="shape-lbl" x="${560-i*20}" y="${y-10}" text-anchor="end" fill="${cols[i]}">${labs[i]}</text>`;
+      s+=`<circle cx="${120+i*30}" cy="${y-8}" r="4" fill="${cols[i]}"/>`;
+    }
+    s+=`<g id="laneFig">${fig(150,168,'#ffffff',1)}</g>
+        <text class="shape-x" x="300" y="40" id="sxLane" style="opacity:0">فوق</text>`;
+    g.innerHTML=s;
+  }
+  function paint(){
+    if(variant==='lane'){
+      const f=$('#laneFig');
+      if(f)f.setAttribute('transform',`translate(${step*40},${-step*44})`);
+      const t=$('#sxLane'); if(t)t.style.opacity=step>=3?1:0;
+      $('#shapeLeft').textContent=String(4-Math.min(3,step));
+      $('#shapeNow').textContent=['الكادر فاضي على السلم','أول عقبة','عقبة تانية','السلم بيطول','فوق والسلم فاضي'][step];
+      $('#shapeStep').textContent=step+' / 4';
+      return;
+    }
+    const dead=[1,3,2];
+    for(let i=0;i<4;i++){
+      const p=$('#sp'+i); if(!p)continue;
+      const isDead=dead.slice(0,step).includes(i);
+      p.classList.toggle('gone',isDead);
+      const c=$('#sc'+i);
+      if(c)c.textContent=isDead?'0':(step===4?'1':'—');
+      const x=$('#sx'+i);
+      if(x)x.style.opacity=isDead?1:0;
+    }
+    const left=4-Math.min(3,step);
+    $('#shapeLeft').textContent=String(left);
+    $('#shapeStep').textContent=step+' / 4';
+    $('#shapeNow').textContent=['أربع قوى، عدّاد صفر','التشتيت بيقع الأول','الغضب بيفشل','واحد بس فضل','السؤال'];[step];
+    hdr.textContent=step>=4?'إنت مين فيهم؟':'مين يفضل واقف بعد الضغط؟';
+  }
+  function go(s){step=s;paint();}
+  function play(){
+    clearInterval(timer); go(0);
+    if(reduce){go(4);return;}
+    let i=0;
+    timer=setInterval(()=>{i++;if(i>4){clearInterval(timer);return;}go(i);},900);
+  }
+  $('#shapePanel').addEventListener('click',e=>{variant='panel';$$('#shapePanel,#shapeLane').forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));panelView();go(0);});
+  $('#shapeLane').addEventListener('click',e=>{variant='lane';$$('#shapePanel,#shapeLane').forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));laneView();go(0);});
+  $('#shapePlay').addEventListener('click',play);
+  panelView(); paint();
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){play();io.disconnect();}});},{threshold:.4});
+  io.observe($('#shapeSvg'));
+})();
+
+/* ================= fov ================= */
+(function(){
+  const r=$('#fovRange'); if(!r)return;
+  function upd(){
+    const f=+r.value, h=2*Math.atan(36/(2*f))*180/Math.PI, v=2*Math.atan(24/(2*f))*180/Math.PI;
+    $('#fovF').textContent=f+'mm';
+    $('#fovH').textContent=h.toFixed(1)+'°';
+    $('#fovV').textContent=v.toFixed(1)+'°';
+    const sc=Math.max(.42,Math.min(2.6,f/38));
+    const fig=$('#fovFig');
+    fig.style.width=(30*sc)+'px'; fig.style.height=(72*sc)+'px';
+    let n='';
+    if(f<=20)n='واسعة جداً: المكان بيسحق الشخص. استخدمها لو الخلفية بتقول حاجة.';
+    else if(f<=30)n='واسعة: البيئة هي اللي بتحمل المعنى.';
+    else if(f<=40)n='العدسة المحايدة: بتحكي من غير ما تزوّد دراما.';
+    else if(f<=60)n='شخص زي ما العين شايفاه.';
+    else if(f<=90)n='وش وعزل: الخلفية بتتقرب والوش بيملا الكادر.';
+    else n='تفصيل وضغط: أقرب للتحقيق من الملاحظة.';
+    $('#fovNote').textContent=n;
+  }
+  r.addEventListener('input',upd); upd();
+})();
+
+/* ================= ratio ================= */
+(function(){
+  const uses={'0':'مسطّح، للدياجرام','1':'بيت هادي','2':'قرار أو تحول','3':'بيت الخسارة والعزلة','4':'آخر فريم أو تهديد'};
+  const notes={'0':'مفيش فصل: الشكل بيغرق في الخلفية.','1':'ناعم ومفتوح، بس لسه بعيد عن الموبايل.','2':'الشكل بيبان، والفريم ليه وش.','3':'الشكل بيقرا كسيلويت. ده الوضع الافتراضي.','4':'سيلويت كامل: شكل بس، مفيش تفاصيل.'};
+  function set(s){
+    const stage=$('#ratioStage');
+    const fig=stage.querySelector('.ratio-big'), small=stage.querySelector('.ratio-small');
+    const k=s/4;
+    stage.style.background=`linear-gradient(160deg,rgba(255,255,255,${(0.02+k*0.10).toFixed(3)}),#070910 78%)`;
+    fig.style.opacity=String(0.34+k*0.66);
+    small.style.opacity=String(Math.max(0.06,1-Math.abs(3-s)*0.32));
+    $('#ratioStops').textContent=String(s);
+    $('#ratioUse').textContent=uses[String(s)];
+    $('#ratioNote').textContent=notes[String(s)];
+    $$('[data-ratio]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ratio===String(s)));
+  }
+  $$('[data-ratio]').forEach(b=>b.addEventListener('click',()=>set(+b.dataset.ratio)));
+  set(3);
+})();
+
+/* ================= colour ================= */
+(function(){
+  const good=$('#colGood'), bad=$('#colBad');
+  good.addEventListener('click',()=>{
+    $('#colFrame').classList.remove('chaos');
+    good.setAttribute('aria-pressed','true');bad.setAttribute('aria-pressed','false');
+    $('#colBars').innerHTML='<i style="--w:60%;--c:#141824"></i><i style="--w:30%;--c:#2a3350"></i><i style="--w:10%;--c:#f5b942"></i>';
+    $('#colNote').textContent='٦٠ أساسي · ٣٠ ثانوي · ١٠ تمييز. الفريم بيقرا من نظرة، والعين عارفة تروح فين.';
+  });
+  bad.addEventListener('click',()=>{
+    $('#colFrame').classList.add('chaos');
+    bad.setAttribute('aria-pressed','true');good.setAttribute('aria-pressed','false');
+    $('#colBars').innerHTML='<i style="--w:34%;--c:#ff3b5c"></i><i style="--w:33%;--c:#a78bfa"></i><i style="--w:33%;--c:#3ddc97"></i>';
+    $('#colNote').textContent='تلات ألوان مشبعة بنفس الوزن: العين مالهاش اتجاه، والشكل بقى حاجة من كذا حاجة.';
+  });
+})();
+
+/* ================= jump ================= */
+(function(){
+  const r=$('#jumpRange'), fig=$('#jumpFig'), mark=$('#jumpMark'); if(!r)return;
+  let h=0;
+  function calc(){
+    const t=+r.value/100; h=9.81*t*t/8*100;
+    $('#jumpT').textContent=t.toFixed(2)+'s';
+    $('#jumpH').textContent=h.toFixed(1)+'cm';
+    const read=t<0.3?'تشنج، مش قفزة':t<0.45?'نطة صغيرة':t<0.55?'قفزة عادية':t<0.65?'قفزة مقصودة':'مجهود رياضي';
+    $('#jumpRead').textContent=read;
+    mark.style.bottom=(18+h*2.2)+'px';
+    mark.dataset.h=h.toFixed(0)+'cm';
+    mark.style.borderTopColor='rgba(245,185,66,.5)';
+  }
+  function play(){
+    const t=+r.value/100, px=h*2.2, D=t*1000;
+    if(reduce){fig.style.transform='translate(-50%,-'+px+'px)';return;}
+    const t0=performance.now();
+    (function step(now){
+      const k=Math.min(1,(now-t0)/D), y=4*px*(k-k*k);
+      fig.style.transform=`translate(-50%,${-y}px)`;
+      if(k<1)requestAnimationFrame(step);
+    })(t0);
+  }
+  r.addEventListener('input',calc);
+  $('#jumpPlay').addEventListener('click',play);
+  calc();
+})();
+
+/* ================= cut rhythm ================= */
+(function(){
+  function render(n,fast){
+    const tl=$('#cutTimeline');
+    tl.classList.toggle('fast',fast);
+    tl.innerHTML=Array.from({length:n},()=>'<i></i>').join('');
+    $('#cutCount').textContent=String(n);
+    $('#cutAvg').textContent=(40/n).toFixed(1)+'s';
+    $('#cutVerdict').textContent=fast?'فلاشات':'مقروء';
+    $('#cutVerdict').style.color=fast?'var(--red)':'var(--green)';
+  }
+  $('#cutFast').addEventListener('click',()=>{
+    $('#cutFast').setAttribute('aria-pressed','true');$('#cutSlow').setAttribute('aria-pressed','false');
+    render(40,true);
+  });
+  $('#cutSlow').addEventListener('click',()=>{
+    $('#cutSlow').setAttribute('aria-pressed','true');$('#cutFast').setAttribute('aria-pressed','false');
+    render(7,false);
+  });
+  render(7,false);
+})();
+
+/* ================= sound ================= */
+(function(){
+  const b=$('#soundFix'); if(!b)return;
+  b.addEventListener('click',()=>{
+    $('#offSnd').style.right='40%';
+    $('#offVal').textContent='0.00f';
+    $('#soundNote').textContent='اتعوّض مرة واحدة في المعادلة: start = target − lag − offset. مش بنزوّد الصوت بالإيد في كل لقطة.';
+    b.setAttribute('aria-pressed','true');
+  });
+})();
+
+/* ================= caption ================= */
+(function(){
+  const two=$('#capTwo'), four=$('#capFour'), txt=$('#capText');
+  two.addEventListener('click',()=>{
+    two.setAttribute('aria-pressed','true');four.setAttribute('aria-pressed','false');
+    txt.textContent='وقع وعاش'; txt.classList.remove('shrunk');
+    $('#capSize').textContent='84px'; $('#capRead').textContent='مقروء';
+    $('#capRead').style.color='var(--green)';
+  });
+  four.addEventListener('click',()=>{
+    four.setAttribute('aria-pressed','true');two.setAttribute('aria-pressed','false');
+    txt.textContent='وقع من عشرة آلاف قدم وعاش'; txt.classList.add('shrunk');
+    $('#capSize').textContent='~50px'; $('#capRead').textContent='الحروف بتتلخبط';
+    $('#capRead').style.color='var(--red)';
+  });
+})();
+})();
+</script>
